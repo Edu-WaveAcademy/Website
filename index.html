@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui/components.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,7 +53,7 @@
         <div class="hero-proof" aria-label="Eduwave highlights">
           <div><strong>Personal attention</strong><span>Teaching matched to pace</span></div>
           <div><strong>4+ years</strong><span>Of curated practice material</span></div>
-          <div><strong>One parent view</strong><span>No scattered Drive links</span></div>
+          <div><strong>One parent view</strong><span>No scattered file links</span></div>
         </div>
       </div>
 
@@ -137,7 +138,7 @@
         <div class="parent-copy reveal">
           <p class="eyebrow eyebrow-light">Parent portal / 03</p>
           <h2 id="parent-portal-title">Everything important. Nothing scattered.</h2>
-          <p>Your approved email opens a private dashboard for your own child. The academy's master Drive and Sheets stay hidden.</p>
+          <p>Your approved email opens a private dashboard for your own child. Academy records and file storage stay private.</p>
           <ul class="portal-benefits">
             <li><span aria-hidden="true">01</span> Assigned worksheets and secure previews</li>
             <li><span aria-hidden="true">02</span> Exam, assignment, and class notifications</li>
@@ -240,7 +241,7 @@
       <section id="portal-auth" class="auth-view">
         <aside class="auth-story auth-story-parent">
           <a class="brand brand-inverse" href="#top" tabindex="-1"><span class="brand-mark" aria-hidden="true">e</span><span class="brand-copy"><b>eduwave</b><small>Parent space</small></span></a>
-          <div class="auth-story-copy"><p class="eyebrow eyebrow-light">Private by design</p><h2>One calm view of your child's learning.</h2><p>No raw Drive folders. No searching old messages. Only the updates and resources assigned to your family.</p></div>
+          <div class="auth-story-copy"><p class="eyebrow eyebrow-light">Private by design</p><h2>One calm view of your child's learning.</h2><p>No shared file folders. No searching old messages. Only the updates and resources assigned to your family.</p></div>
           <div class="auth-story-list"><span>Assignments and materials</span><span>Attendance and progress</span><span>Fee status and notices</span></div>
         </aside>
 
@@ -248,20 +249,21 @@
           <div class="auth-panel-inner">
             <span class="auth-role">PARENT ACCESS</span>
             <h2 id="portal-dialog-title">Welcome to your parent space.</h2>
-            <p>Use your approved email. We will send a one-time code; there is no password to remember.</p>
-            <div class="auth-switch" role="tablist" aria-label="Parent account options">
-              <button type="button" class="active" role="tab" aria-selected="true" data-parent-auth="login">Sign in</button>
-              <button type="button" role="tab" aria-selected="false" data-parent-auth="signup">Create account</button>
+            <p>Use your approved email and registered mobile number. We will send a one-time code; there is no password to remember.</p>
+            <div class="auth-switch" role="group" aria-label="Parent account options">
+              <button type="button" class="active"  aria-pressed="true" data-parent-auth="login">Sign in</button>
+              <button type="button"  aria-pressed="false" data-parent-auth="signup">Create account</button>
             </div>
             <form id="parent-login-form" class="auth-form">
               <label class="field"><span>Approved email</span><input name="email" type="email" autocomplete="email" required placeholder="parent@example.com"></label>
+              <label class="field"><span>Registered mobile number</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" required placeholder="10-digit mobile number"></label>
               <button class="button button-ink button-full" type="submit">Email me a secure code <span aria-hidden="true">&rarr;</span></button>
             </form>
             <form id="parent-signup-form" class="auth-form hidden">
               <label class="form-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
               <label class="field"><span>Parent name</span><input name="name" autocomplete="name" required placeholder="Your full name"></label>
               <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="parent@example.com"></label>
-              <label class="field"><span>WhatsApp number <small>optional</small></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number"></label>
+              <label class="field"><span>WhatsApp mobile number</span><input name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" required placeholder="10-digit mobile number"></label>
               <button class="button button-ink button-full" type="submit">Request parent access <span aria-hidden="true">&rarr;</span></button>
             </form>
             <form id="parent-code-form" class="auth-form auth-code-form hidden">
@@ -271,7 +273,7 @@
               <button class="auth-link" type="button" data-reset-auth="parent">Use a different email</button>
             </form>
             <p id="portal-auth-status" class="form-status" role="status" aria-live="polite"></p>
-            <p class="auth-footnote"><span aria-hidden="true"></span> New accounts require academy approval before login. Eduwave never shares the master Drive.</p>
+            <p class="auth-footnote"><span aria-hidden="true"></span> New accounts require academy approval before login. Eduwave never shares private file links.</p>
           </div>
         </div>
       </section>
@@ -285,7 +287,7 @@
           </div>
         </header>
         <div id="notification-panel" class="notification-panel hidden" role="status" aria-live="polite"></div>
-        <div class="app-tabbar"><div id="child-tabs" class="child-tabs" role="tablist"></div></div>
+        <div class="app-tabbar"><div id="child-tabs" class="child-tabs" role="tablist" aria-label="Children"></div></div>
         <section id="parent-dashboard" class="parent-dashboard"></section>
       </section>
     </div>
@@ -298,7 +300,7 @@
       <section id="admin-auth" class="auth-view">
         <aside class="auth-story auth-story-admin">
           <a class="brand brand-inverse" href="#top" tabindex="-1"><span class="brand-mark" aria-hidden="true">e</span><span class="brand-copy"><b>eduwave</b><small>Academy desk</small></span></a>
-          <div class="auth-story-copy"><p class="eyebrow eyebrow-light">Academy administration</p><h2>The calm control room.</h2><p>Families, learning updates, Drive resources, fees, reminders, and trial requests in one teacher-friendly workspace.</p></div>
+          <div class="auth-story-copy"><p class="eyebrow eyebrow-light">Academy administration</p><h2>The calm control room.</h2><p>Families, learning updates, uploaded material, fees, reminders, and trial requests in one teacher-friendly workspace.</p></div>
           <div class="auth-story-list"><span>Manage families</span><span>Assign learning material</span><span>Track fees and reminders</span></div>
         </aside>
 
@@ -332,6 +334,7 @@
         <nav id="admin-tabs" class="admin-tabs" aria-label="Admin areas" role="tablist">
           <button role="tab" aria-selected="true" data-admin-tab="families" class="active">Families</button>
           <button role="tab" aria-selected="false" data-admin-tab="learning">Learning</button>
+          <button role="tab" aria-selected="false" data-admin-tab="submissions">Submissions</button>
           <button role="tab" aria-selected="false" data-admin-tab="library">Library</button>
           <button role="tab" aria-selected="false" data-admin-tab="finance">Fees & reminders</button>
           <button role="tab" aria-selected="false" data-admin-tab="trials">Trials</button>
@@ -348,6 +351,19 @@
     </div>
   </dialog>
 
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-heading">
+    <div class="confirm-shell">
+      <span class="confirm-mark" aria-hidden="true">!</span>
+      <p class="eyebrow">Confirm academy change</p>
+      <h2 id="confirm-heading">Remove access?</h2>
+      <p id="confirm-message">This change takes effect immediately.</p>
+      <div class="confirm-actions">
+        <button class="button button-outline" id="confirm-cancel" type="button">Keep access</button>
+        <button class="button button-danger" id="confirm-accept" type="button">Remove access</button>
+      </div>
+    </div>
+  </dialog>
+
   <template id="payment-template">
     <form class="surface-form payment-form">
       <label class="field"><span>UPI reference</span><input name="reference" required placeholder="Payment reference number"></label>
@@ -357,7 +373,8 @@
     </form>
   </template>
 
-  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-region" class="toast-region" aria-label="Notifications"></div>
+  <script src="ui/components.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
