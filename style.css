@@ -834,17 +834,17 @@ h3 {
   border-color: var(--forest);
 }
 
-.program-featured::after {
-  content: "MOST REQUESTED";
-  position: absolute;
-  top: 5.5rem;
-  right: -2.9rem;
-  padding: 0.4rem 3.2rem;
+.program-highlight {
+  align-self: flex-end;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.75rem;
   color: var(--ink);
   background: var(--lime);
+  border-radius: 999px;
   font: 700 0.7rem/1.4 var(--font-body);
   letter-spacing: 0.1em;
-  transform: rotate(45deg);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .program-top {

@@ -178,6 +178,16 @@ const { chromium } = require("playwright");
     );
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      const labelClear = await page.evaluate(() => {
+        const label = document.querySelector(".program-highlight");
+        const badge = document.querySelector(".program-featured .program-age");
+        return (
+          label.getBoundingClientRect().bottom <=
+            badge.getBoundingClientRect().top &&
+          getComputedStyle(label).transform === "none"
+        );
+      });
+      assert.ok(labelClear, `featured label overlaps class badge at ${width}`);
       const overflow = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,
         elements: [...document.querySelectorAll("body *")]
