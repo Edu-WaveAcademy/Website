@@ -28,6 +28,11 @@ async function check(siteUrl, apiUrl, expectedRevision) {
     assert.ok(release.files?.[file], `Release manifest missing ${file}`);
   }
   for (const [file, hash] of Object.entries(release.files)) {
+    if (file === ".nojekyll") {
+      // GitHub Pages control marker: nginx deliberately forbids dotfile requests.
+      assert.equal(hash, createHash("sha256").update("").digest("hex"));
+      continue;
+    }
     const url = new URL(file, base);
     assert.ok(
       url.origin === base.origin &&

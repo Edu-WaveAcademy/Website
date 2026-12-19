@@ -102,6 +102,10 @@ const { check } = require("../ops/smoke");
     },
   });
   const manifest = JSON.parse(fs.readFileSync("dist/release.json", "utf8"));
+  assert.equal(
+    manifest.files[".nojekyll"],
+    require("node:crypto").createHash("sha256").update("").digest("hex"),
+  );
   assert.ok(manifest.files["ui/components.js"]);
   for (const file of ["apps-script", "tests", "README.md", "ui/showcase.html"])
     assert.equal(fs.existsSync("dist/" + file), false);
@@ -139,6 +143,11 @@ const { check } = require("../ops/smoke");
     );
     if (!fileName) {
       response.statusCode = 404;
+      response.end();
+      return;
+    }
+    if (fileName === ".nojekyll") {
+      response.statusCode = 403;
       response.end();
       return;
     }
