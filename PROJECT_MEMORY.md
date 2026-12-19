@@ -60,3 +60,11 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - Browser evidence from the same working implementation: `UI_BROWSER_CHANNEL=msedge npm run test:browser` passed both mocked suites, including four responsive widths, session restoration, both dashboards and independent logout. Backend requests were intercepted; no production records or login emails were created.
 - Status boundary: source and configuration changed; local Node/browser behavior passed. Docker and kubectl are absent, so container execution, Trivy scanning, Kubernetes server validation, live Apps Script workflows, alert delivery, backup restore and production capacity remain unverified. No cloud or production deployment was performed.
 - Commit boundary: production runbook, CI/CD, Docker/Compose, Kubernetes, monitoring, public release/smoke tooling, production tests, dependency hygiene and this evidence/audit entry. Generated screenshots remain untracked and excluded. Next acceptance is a green GitHub workflow followed by isolated Google staging and restore/alert drills.
+
+### 2026-12-19 — selected readable typography restored
+
+- Branch/base: `codex/unified-portal-revamp` at `e121e5bce1713f3f8e4378371f584cfee8320f55`.
+- Corrected the earlier Atkinson implementation to the user's selected Lexend headings + Source Sans 3 body; introduced shared font tokens and readable scales/contrast.
+- `npm test` passed. Both mocked browser suites passed on Edge at four responsive widths after normalizing showcase tab-label whitespace. First browser attempt had no localhost server; starting the local preview resolved that environment error. The formatted showcase HTML then exposed the whitespace-only assertion failure; trimming labels resolved it.
+- Inspected desktop/mobile/home and mobile login screenshots; font faces loaded, computed body is 18px Source Sans 3, headings Lexend, no horizontal overflow. Detailed scope: `change_audits/2026-12-19-readable-typography.md`.
+- Publishing diagnosis: Pages settings actually served `main` from root, so earlier `gh-pages` pushes did not change production. Saved repository `API_URL` and changed Pages source to GitHub Actions in the signed-in browser. Deployment itself remains pending the hardened workflow.
