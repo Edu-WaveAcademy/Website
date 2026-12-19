@@ -1,0 +1,13 @@
+# Website release gates and evidence
+
+- Request: a practical CI/CD pipeline with checks that protect website operation.
+- Branch: `codex/unified-portal-revamp`; original base `e121e5b`, typography committed separately as `8caa1b8`.
+- Observed blockers: manual release lacked repository `API_URL`; Pages was set to root of `main`; old Nginx image failed Trivy with 24 HIGH/CRITICAL findings in GitHub run `50490194829`.
+- Changes: separate source/browser/release, container/security and publishing jobs; restrict push triggers to main/task branches so Dependabot uses PR checks; cancel superseded validation while serializing releases; require production API configuration early; preserve matching frontend/backend artifacts and security reports; capture browser failures; gate promotion on both validation jobs; probe the backend before publishing and verify revision/assets/backend afterward.
+- Artifact rule: build once, download that exact artifact for container and Pages. Smoke checks every manifest asset's SHA-256 and requires essential entries. Regression fixtures reject stale CSS, a missing CSS file, wrong revision and HTTP-200 backend failure.
+- Container: official `nginx:stable-alpine-slim` registry digest `sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682` resolved on 2026-12-19 (Nginx 1.30.9 / Alpine 3.24). Retain OpenSSL package updates, non-root/read-only checks and strict Trivy severity gate.
+- Local passes: `npm test` (freshness, structure/auth, 20 architecture/dashboard checks, production negative paths); `npm audit --audit-level=high` (0 findings); both Edge browser suites; packaged artifact smoke and packaged portal browser; PyYAML workflow/Dependabot parsing; checksum-verified actionlint 1.7.12; `git diff --check`.
+- Read-only live backend GET returned the expected configured/email_otp contract when probed with the local release. This does not validate mail delivery, uploads, data permissions or production user transactions.
+- Evidence/debugging: failure screenshots were produced on the initial missing-preview-server and formatted-label assertion failures. Started localhost:4173 and trimmed tab labels, then both browser suites passed. Actionlint download hash was verified with Node after PowerShell's response representation made its initial checksum comparison fail.
+- Deployment settings: saved `API_URL` and Pages source GitHub Actions through the signed-in browser. GitHub branch/environment protections are not claimed configured by YAML.
+- Boundary: Docker/kubectl are unavailable locally. Hosted container/Trivy checks and the live Pages deployment must pass for the committed revision before claiming a released site. No automatic Apps Script deployment or data rollback was added.

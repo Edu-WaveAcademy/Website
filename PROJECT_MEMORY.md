@@ -68,3 +68,10 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - `npm test` passed. Both mocked browser suites passed on Edge at four responsive widths after normalizing showcase tab-label whitespace. First browser attempt had no localhost server; starting the local preview resolved that environment error. The formatted showcase HTML then exposed the whitespace-only assertion failure; trimming labels resolved it.
 - Inspected desktop/mobile/home and mobile login screenshots; font faces loaded, computed body is 18px Source Sans 3, headings Lexend, no horizontal overflow. Detailed scope: `change_audits/2026-12-19-readable-typography.md`.
 - Publishing diagnosis: Pages settings actually served `main` from root, so earlier `gh-pages` pushes did not change production. Saved repository `API_URL` and changed Pages source to GitHub Actions in the signed-in browser. Deployment itself remains pending the hardened workflow.
+
+### 2026-12-19 — release pipeline local acceptance
+
+- Branch `codex/unified-portal-revamp`, following typography commit `8caa1b8`; scoped pipeline changes detailed in `change_audits/2026-12-19-release-pipeline.md`.
+- Added explicit release jobs, one-build artifact promotion, failure evidence retention, production preflight, strict container security, and public asset checksum verification. Updated the old vulnerable base to the official Nginx 1.30.9 slim digest without relaxing the scan.
+- Passed `npm test`, audit (zero findings), both Edge browser suites, packaged portal browser, full artifact smoke, actionlint 1.7.12 and YAML parsing. Negative smoke tests detect missing/stale CSS and wrong revisions. Read-only GET against the configured production API passed its configured/email_otp envelope.
+- Hosted Docker/Trivy execution remains the next gate because local Docker/kubectl are absent. Source changes and local passes are not yet a live deployment. Branch/environment enforcement and real Google workflows remain separately unverified.
