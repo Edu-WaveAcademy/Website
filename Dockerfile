@@ -2,7 +2,7 @@
 # Nginx 1.30.9 / Alpine slim, resolved from the official registry on 2026-12-19.
 # CI scans the resulting image; the pinned base is not a permanent clean bill.
 FROM nginx:stable-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
-RUN apk add --no-cache --upgrade libcrypto3 libssl3
+RUN apk upgrade --no-cache
 COPY ops/nginx.conf /etc/nginx/nginx.conf
 COPY dist/ /usr/share/nginx/html/
 USER 101:101
