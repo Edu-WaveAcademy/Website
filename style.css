@@ -38,7 +38,9 @@ body {
   min-width: 320px;
   color: var(--ink);
   background: var(--paper);
-  font: 500 16px/1.62 Manrope, sans-serif;
+  font:
+    500 16px/1.62 "Atkinson Hyperlegible",
+    sans-serif;
   overflow-x: hidden;
 }
 
@@ -142,7 +144,9 @@ h3 {
 .eyebrow {
   margin: 0 0 1rem;
   color: var(--coral-dark);
-  font: 700 0.68rem/1 DM Mono, monospace;
+  font:
+    700 0.68rem/1 "Atkinson Hyperlegible",
+    sans-serif;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -167,7 +171,9 @@ h3 {
 .section-intro h2,
 .faq-intro h2 {
   margin: 0;
-  font: 700 clamp(2.8rem, 5.6vw, 5.4rem)/0.96 Fraunces, serif;
+  font:
+    700 clamp(2.8rem, 5.6vw, 5.4rem)/0.96 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.055em;
 }
 
@@ -181,7 +187,9 @@ h3 {
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .reveal.visible {
@@ -243,7 +251,9 @@ h3 {
   place-items: center;
   color: var(--white);
   background: var(--coral);
-  font: 700 1.5rem/1 Fraunces, serif;
+  font:
+    700 1.5rem/1 "Atkinson Hyperlegible",
+    serif;
   transform: rotate(-8deg);
 }
 
@@ -255,7 +265,9 @@ h3 {
 
 .brand-copy b {
   display: block;
-  font: 800 1.05rem/0.9 Manrope, sans-serif;
+  font:
+    700 1.05rem/0.9 "Atkinson Hyperlegible",
+    sans-serif;
   letter-spacing: -0.06em;
 }
 
@@ -263,7 +275,9 @@ h3 {
   display: block;
   margin-top: 0.35rem;
   color: var(--coral-dark);
-  font: 500 0.58rem/1 DM Mono, monospace;
+  font:
+    500 0.58rem/1 "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -340,7 +354,9 @@ h3 {
   margin: 3px 0;
   border-radius: 999px;
   background: var(--ink);
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
@@ -369,7 +385,12 @@ h3 {
   font-weight: 800;
   font-size: 0.86rem;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .button:hover {
@@ -485,7 +506,11 @@ h3 {
   max-height: 700px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 233, 114, 0.32), rgba(220, 233, 114, 0) 68%);
+  background: radial-gradient(
+    circle,
+    rgba(220, 233, 114, 0.32),
+    rgba(220, 233, 114, 0) 68%
+  );
 }
 
 .hero::after {
@@ -498,7 +523,9 @@ h3 {
   z-index: -2;
   border: 1px solid rgba(23, 53, 44, 0.08);
   border-radius: 48% 48% 2rem 9rem;
-  background-image: linear-gradient(rgba(23, 53, 44, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 53, 44, 0.04) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(23, 53, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 53, 44, 0.04) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -518,7 +545,9 @@ h3 {
   background: rgba(255, 253, 247, 0.75);
   border: 1px solid var(--line);
   border-radius: 999px;
-  font: 700 0.67rem/1 DM Mono, monospace;
+  font:
+    700 0.67rem/1 "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -534,7 +563,9 @@ h3 {
 .hero h1 {
   max-width: 780px;
   margin: 0 0 1.6rem;
-  font: 700 clamp(3.7rem, 6.8vw, 7.2rem)/0.9 Fraunces, serif;
+  font:
+    700 clamp(3.7rem, 6.8vw, 7.2rem)/0.9 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.065em;
 }
 
@@ -643,12 +674,16 @@ h3 {
 .photo-caption > span {
   padding-right: 1rem;
   border-right: 1px solid rgba(255, 255, 255, 0.4);
-  font: 500 0.7rem DM Mono, monospace;
+  font:
+    500 0.7rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .photo-caption p {
   margin: 0;
-  font: 500 0.78rem/1.35 Manrope, sans-serif;
+  font:
+    500 0.78rem/1.35 "Atkinson Hyperlegible",
+    sans-serif;
 }
 
 .photo-caption strong {
@@ -691,7 +726,9 @@ h3 {
   color: var(--ink);
   background: var(--lime);
   border-radius: 50%;
-  font: 700 0.78rem Fraunces, serif;
+  font:
+    700 0.78rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .folder-icon::before {
@@ -700,7 +737,9 @@ h3 {
   height: 0.85rem;
   border: 2px solid currentColor;
   border-radius: 0.2rem;
-  box-shadow: -0.22rem -0.25rem 0 -0.1rem var(--lime), -0.22rem -0.25rem 0 0 currentColor;
+  box-shadow:
+    -0.22rem -0.25rem 0 -0.1rem var(--lime),
+    -0.22rem -0.25rem 0 0 currentColor;
 }
 
 .hero-float p {
@@ -714,7 +753,9 @@ h3 {
 
 .hero-float small {
   color: var(--ink-muted);
-  font: 500 0.55rem/1.4 DM Mono, monospace;
+  font:
+    500 0.55rem/1.4 "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
 }
 
@@ -750,7 +791,9 @@ h3 {
 }
 
 .principles-track span {
-  font: 500 0.72rem/1 DM Mono, monospace;
+  font:
+    500 0.72rem/1 "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -763,7 +806,9 @@ h3 {
 }
 
 @keyframes principle-slide {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Programs */
@@ -783,7 +828,10 @@ h3 {
   background: rgba(255, 253, 247, 0.64);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .program-card::before {
@@ -818,7 +866,9 @@ h3 {
   padding: 0.4rem 3.2rem;
   color: var(--ink);
   background: var(--lime);
-  font: 700 0.52rem/1 DM Mono, monospace;
+  font:
+    700 0.52rem/1 "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.1em;
   transform: rotate(45deg);
 }
@@ -837,7 +887,9 @@ h3 {
 
 .program-top > span:first-child {
   color: var(--coral-dark);
-  font: 500 0.7rem DM Mono, monospace;
+  font:
+    500 0.7rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .program-featured .program-top > span:first-child {
@@ -849,7 +901,9 @@ h3 {
   color: var(--ink-muted);
   background: var(--paper);
   border-radius: 999px;
-  font: 600 0.57rem/1 DM Mono, monospace;
+  font:
+    700 0.57rem/1 "Atkinson Hyperlegible",
+    monospace;
   text-transform: uppercase;
 }
 
@@ -875,7 +929,9 @@ h3 {
 
 .program-card h3 {
   margin-bottom: 0.9rem;
-  font: 700 clamp(1.8rem, 3vw, 2.5rem)/1 Fraunces, serif;
+  font:
+    700 clamp(1.8rem, 3vw, 2.5rem)/1 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.045em;
 }
 
@@ -938,7 +994,10 @@ h3 {
   position: absolute;
   inset: 0;
   opacity: 0.45;
-  background-image: radial-gradient(rgba(23, 53, 44, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(23, 53, 44, 0.12) 1px,
+    transparent 1px
+  );
   background-size: 24px 24px;
   mask-image: linear-gradient(90deg, #000, transparent 55%);
 }
@@ -989,7 +1048,9 @@ h3 {
 }
 
 .approach-note strong {
-  font: 700 1.05rem/1.2 Fraunces, serif;
+  font:
+    700 1.05rem/1.2 "Atkinson Hyperlegible",
+    serif;
 }
 
 .approach-note span {
@@ -1011,7 +1072,9 @@ h3 {
   border: 1px solid var(--ink);
   border-radius: 50%;
   background: var(--lime);
-  font: 700 0.65rem DM Mono, monospace;
+  font:
+    700 0.65rem "Atkinson Hyperlegible",
+    monospace;
   text-transform: uppercase;
   transform: rotate(8deg);
 }
@@ -1025,7 +1088,9 @@ h3 {
 
 .approach-copy h2 {
   margin: 0 0 2rem;
-  font: 700 clamp(3rem, 5.2vw, 5.1rem)/0.96 Fraunces, serif;
+  font:
+    700 clamp(3rem, 5.2vw, 5.1rem)/0.96 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.055em;
 }
 
@@ -1051,7 +1116,9 @@ h3 {
   color: var(--coral-dark);
   border: 1px solid var(--line);
   border-radius: 50%;
-  font: 700 0.65rem DM Mono, monospace;
+  font:
+    700 0.65rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .steps-list h3 {
@@ -1106,7 +1173,9 @@ h3 {
 
 .parent-copy h2 {
   margin: 0 0 1.5rem;
-  font: 700 clamp(3rem, 5.4vw, 5.4rem)/0.93 Fraunces, serif;
+  font:
+    700 clamp(3rem, 5.4vw, 5.4rem)/0.93 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.055em;
 }
 
@@ -1133,7 +1202,9 @@ h3 {
 
 .portal-benefits li span {
   color: var(--lime);
-  font: 500 0.65rem DM Mono, monospace;
+  font:
+    500 0.65rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .portal-mockup {
@@ -1142,7 +1213,9 @@ h3 {
   background: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.26);
   border-radius: 1.4rem;
-  box-shadow: 0 30px 0 rgba(0, 0, 0, 0.1), var(--shadow-lg);
+  box-shadow:
+    0 30px 0 rgba(0, 0, 0, 0.1),
+    var(--shadow-lg);
   transform: rotate(1.2deg);
 }
 
@@ -1174,7 +1247,9 @@ h3 {
 .mockup-topbar small {
   margin-left: 0.55rem;
   color: var(--ink-muted);
-  font: 500 0.53rem DM Mono, monospace;
+  font:
+    500 0.53rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
 }
 
@@ -1197,12 +1272,16 @@ h3 {
 .mockup-greeting small {
   margin-bottom: 0.3rem;
   color: var(--ink-muted);
-  font: 600 0.54rem DM Mono, monospace;
+  font:
+    700 0.54rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
 }
 
 .mockup-greeting strong {
-  font: 700 clamp(1.3rem, 2.4vw, 2rem)/1.1 Fraunces, serif;
+  font:
+    700 clamp(1.3rem, 2.4vw, 2rem)/1.1 "Atkinson Hyperlegible",
+    serif;
 }
 
 .mockup-greeting > span {
@@ -1283,12 +1362,16 @@ h3 {
 .mockup-grid small {
   margin: auto 0 0.25rem;
   color: var(--ink-muted);
-  font: 500 0.52rem DM Mono, monospace;
+  font:
+    500 0.52rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.06em;
 }
 
 .mockup-grid strong {
-  font: 700 1rem Fraunces, serif;
+  font:
+    700 1rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .mockup-icon {
@@ -1365,13 +1448,17 @@ h3 {
 .result-photo figcaption span {
   margin-bottom: 0.25rem;
   color: var(--lime);
-  font: 500 0.58rem DM Mono, monospace;
+  font:
+    500 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .result-photo figcaption strong {
-  font: 700 clamp(1.2rem, 2.5vw, 2rem)/1 Fraunces, serif;
+  font:
+    700 clamp(1.2rem, 2.5vw, 2rem)/1 "Atkinson Hyperlegible",
+    serif;
 }
 
 /* Trial form */
@@ -1407,7 +1494,9 @@ h3 {
 
 .trial-copy h2 {
   margin: 0 0 1.3rem;
-  font: 700 clamp(3rem, 5vw, 5.1rem)/0.95 Fraunces, serif;
+  font:
+    700 clamp(3rem, 5vw, 5.1rem)/0.95 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.055em;
 }
 
@@ -1429,7 +1518,9 @@ h3 {
 
 .trial-points > div > span {
   color: var(--coral-dark);
-  font: 600 0.62rem DM Mono, monospace;
+  font:
+    700 0.62rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .trial-points p {
@@ -1479,7 +1570,9 @@ h3 {
   color: var(--white);
   background: var(--coral);
   border-radius: 50%;
-  font: 600 0.7rem DM Mono, monospace;
+  font:
+    700 0.7rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .form-heading .eyebrow {
@@ -1488,7 +1581,9 @@ h3 {
 
 .form-heading h3 {
   margin: 0;
-  font: 700 1.45rem/1.1 Fraunces, serif;
+  font:
+    700 1.45rem/1.1 "Atkinson Hyperlegible",
+    serif;
 }
 
 .form-grid {
@@ -1522,7 +1617,10 @@ select {
   border: 1px solid var(--line);
   border-radius: 0.7rem;
   outline: 0;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
 textarea {
@@ -1600,7 +1698,9 @@ form.was-validated select:invalid {
   align-items: center;
   gap: 1rem;
   padding: 1.4rem 0;
-  font: 700 1.05rem/1.3 Fraunces, serif;
+  font:
+    700 1.05rem/1.3 "Atkinson Hyperlegible",
+    serif;
   list-style: none;
 }
 
@@ -1616,8 +1716,12 @@ form.was-validated select:invalid {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  font: 500 1rem Manrope, sans-serif;
-  transition: transform 0.25s ease, background 0.25s ease;
+  font:
+    500 1rem "Atkinson Hyperlegible",
+    sans-serif;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
 }
 
 .faq-list details[open] summary span {
@@ -1646,7 +1750,9 @@ form.was-validated select:invalid {
   right: -2rem;
   bottom: -8rem;
   color: rgba(255, 255, 255, 0.03);
-  font: 700 28rem/1 Fraunces, serif;
+  font:
+    700 28rem/1 "Atkinson Hyperlegible",
+    serif;
   transform: rotate(-8deg);
 }
 
@@ -1674,7 +1780,9 @@ form.was-validated select:invalid {
 
 .footer-brand h2 {
   margin: 2.5rem 0 0;
-  font: 700 clamp(2.2rem, 4vw, 4rem)/0.96 Fraunces, serif;
+  font:
+    700 clamp(2.2rem, 4vw, 4rem)/0.96 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.05em;
 }
 
@@ -1690,7 +1798,9 @@ form.was-validated select:invalid {
 .footer-label {
   margin: 0 0 0.6rem;
   color: var(--lime);
-  font: 600 0.58rem DM Mono, monospace;
+  font:
+    700 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.12em;
 }
 
@@ -1720,7 +1830,9 @@ form.was-validated select:invalid {
   padding-top: 1.3rem;
   color: rgba(255, 253, 247, 0.42);
   border-top: 1px solid var(--line-light);
-  font: 500 0.58rem DM Mono, monospace;
+  font:
+    500 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.06em;
 }
 
@@ -1744,8 +1856,14 @@ dialog[open] {
 }
 
 @keyframes dialog-in {
-  from { opacity: 0; transform: translateY(18px) scale(0.985); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .app-dialog {
@@ -1780,7 +1898,10 @@ dialog[open] {
   border: 1px solid var(--line);
   border-radius: 50%;
   backdrop-filter: blur(12px);
-  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .dialog-close:hover {
@@ -1850,7 +1971,9 @@ dialog[open] {
 .auth-story-copy h2 {
   max-width: 520px;
   margin: 0 0 1.2rem;
-  font: 700 clamp(2.6rem, 4.6vw, 4.8rem)/0.94 Fraunces, serif;
+  font:
+    700 clamp(2.6rem, 4.6vw, 4.8rem)/0.94 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.055em;
 }
 
@@ -1908,13 +2031,17 @@ dialog[open] {
   color: var(--coral-dark);
   background: rgba(238, 113, 87, 0.1);
   border-radius: 999px;
-  font: 700 0.56rem DM Mono, monospace;
+  font:
+    700 0.56rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.1em;
 }
 
 .auth-panel h2 {
   margin: 0 0 0.8rem;
-  font: 700 clamp(2rem, 3.6vw, 3.2rem)/0.98 Fraunces, serif;
+  font:
+    700 clamp(2rem, 3.6vw, 3.2rem)/0.98 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.05em;
 }
 
@@ -1970,7 +2097,9 @@ dialog[open] {
 }
 
 .auth-form .field > span {
-  font: 700 0.6rem DM Mono, monospace;
+  font:
+    700 0.6rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1993,7 +2122,9 @@ dialog[open] {
 }
 
 .otp-input {
-  font: 700 1.35rem DM Mono, monospace;
+  font:
+    700 1.35rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.28em;
   text-align: center;
 }
@@ -2098,7 +2229,9 @@ dialog[open] {
 
 .app-brand-title h2 {
   margin: 0;
-  font: 700 clamp(1.35rem, 2.5vw, 2rem)/1 Fraunces, serif;
+  font:
+    700 clamp(1.35rem, 2.5vw, 2rem)/1 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.04em;
 }
 
@@ -2143,7 +2276,9 @@ dialog[open] {
   background: var(--coral);
   border: 2px solid var(--white);
   border-radius: 999px;
-  font: 700 0.52rem DM Mono, monospace;
+  font:
+    700 0.52rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .notification-panel {
@@ -2167,7 +2302,9 @@ dialog[open] {
   display: block;
   padding: 0.65rem 0.75rem;
   color: var(--lime);
-  font: 600 0.58rem DM Mono, monospace;
+  font:
+    700 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -2204,7 +2341,9 @@ dialog[open] {
 .notification b {
   margin-bottom: 0.25rem;
   color: var(--coral);
-  font: 600 0.52rem DM Mono, monospace;
+  font:
+    700 0.52rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2281,13 +2420,17 @@ dialog[open] {
 
 .dashboard-hero > div > p:first-child {
   color: var(--ink-muted);
-  font: 600 0.56rem DM Mono, monospace;
+  font:
+    700 0.56rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
 }
 
 .dashboard-hero h3 {
   margin: 0.25rem 0 0.35rem;
-  font: 700 clamp(1.8rem, 3.5vw, 3rem)/1 Fraunces, serif;
+  font:
+    700 clamp(1.8rem, 3.5vw, 3rem)/1 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.045em;
 }
 
@@ -2320,7 +2463,9 @@ dialog[open] {
   align-items: center;
   gap: 0.6rem;
   margin: 0 0 1rem;
-  font: 700 1rem Fraunces, serif;
+  font:
+    700 1rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .dash-card h4::before {
@@ -2406,7 +2551,9 @@ dialog[open] {
   color: var(--forest);
   background: #e8f0e8;
   border-radius: 999px;
-  font: 700 0.5rem DM Mono, monospace;
+  font:
+    700 0.5rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -2494,7 +2641,9 @@ dialog[open] {
   align-items: center;
   gap: 0.45rem;
   color: rgba(255, 253, 247, 0.6);
-  font: 500 0.56rem DM Mono, monospace;
+  font:
+    500 0.56rem "Atkinson Hyperlegible",
+    monospace;
   text-transform: uppercase;
 }
 
@@ -2540,14 +2689,18 @@ dialog[open] {
 
 .metric-grid small {
   color: var(--ink-muted);
-  font: 600 0.55rem DM Mono, monospace;
+  font:
+    700 0.55rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .metric-grid b {
   margin-bottom: 0.2rem;
-  font: 700 1.85rem/1 Fraunces, serif;
+  font:
+    700 1.85rem/1 "Atkinson Hyperlegible",
+    serif;
 }
 
 .admin-tabs {
@@ -2592,7 +2745,9 @@ dialog[open] {
 
 .admin-panel > h3 {
   margin: 0 0 0.4rem;
-  font: 700 clamp(1.7rem, 3vw, 2.5rem)/1 Fraunces, serif;
+  font:
+    700 clamp(1.7rem, 3vw, 2.5rem)/1 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.04em;
 }
 
@@ -2641,7 +2796,9 @@ dialog[open] {
 
 .family-summary small {
   color: var(--ink-muted);
-  font: 600 0.58rem DM Mono, monospace;
+  font:
+    700 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -2649,7 +2806,9 @@ dialog[open] {
 .family-summary b {
   margin-top: 0.3rem;
   color: var(--forest-dark);
-  font: 700 1.6rem Fraunces, serif;
+  font:
+    700 1.6rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .directory-heading {
@@ -2688,7 +2847,9 @@ dialog[open] {
 
 .family-filters label {
   color: var(--forest-dark);
-  font: 700 0.58rem DM Mono, monospace;
+  font:
+    700 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -2702,7 +2863,9 @@ dialog[open] {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 0.6rem;
-  font: 600 0.68rem Manrope, sans-serif;
+  font:
+    700 0.68rem "Atkinson Hyperlegible",
+    sans-serif;
   text-transform: none;
 }
 
@@ -2739,7 +2902,9 @@ dialog[open] {
 }
 
 .family-record h5 {
-  font: 700 1.05rem Fraunces, serif;
+  font:
+    700 1.05rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .family-record header p {
@@ -2756,7 +2921,9 @@ dialog[open] {
   color: var(--white);
   background: var(--forest);
   border-radius: 50%;
-  font: 700 1rem Fraunces, serif;
+  font:
+    700 1rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .family-status-stack {
@@ -2814,7 +2981,9 @@ dialog[open] {
 }
 
 .linked-students > b {
-  font: 700 0.58rem DM Mono, monospace;
+  font:
+    700 0.58rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -2873,7 +3042,9 @@ dialog[open] {
   display: block;
   margin-bottom: 0.45rem;
   color: var(--ink-muted);
-  font: 700 0.57rem DM Mono, monospace;
+  font:
+    700 0.57rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -2882,7 +3053,9 @@ dialog[open] {
   padding: 0.7rem 0 0.2rem;
   color: var(--ink-muted);
   cursor: pointer;
-  font: 700 0.57rem DM Mono, monospace;
+  font:
+    700 0.57rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -2959,14 +3132,18 @@ dialog[open] {
   color: var(--forest-dark);
   background: var(--lime);
   border-radius: 0.65rem;
-  font: 700 0.55rem DM Mono, monospace;
+  font:
+    700 0.55rem "Atkinson Hyperlegible",
+    monospace;
   text-align: center;
   text-transform: uppercase;
 }
 
 .submission-total b {
   display: block;
-  font: 700 1.35rem Fraunces, serif;
+  font:
+    700 1.35rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .submission-filters {
@@ -3081,7 +3258,9 @@ dialog[open] {
   margin: 0 0 1rem;
   padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--line);
-  font: 700 1rem Fraunces, serif;
+  font:
+    700 1rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .admin-card > p {
@@ -3203,7 +3382,9 @@ dialog[open] {
 
 .viewer-header p {
   margin: 0;
-  font: 600 0.62rem DM Mono, monospace;
+  font:
+    700 0.62rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -3253,7 +3434,11 @@ dialog[open] {
   position: relative;
   padding: 2rem;
   background:
-    radial-gradient(circle at 100% 0, rgba(246, 111, 82, 0.14), transparent 35%),
+    radial-gradient(
+      circle at 100% 0,
+      rgba(246, 111, 82, 0.14),
+      transparent 35%
+    ),
     var(--white);
 }
 
@@ -3266,13 +3451,17 @@ dialog[open] {
   color: var(--white);
   background: var(--coral);
   border-radius: 50%;
-  font: 800 1rem DM Mono, monospace;
+  font:
+    700 1rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .confirm-shell h2 {
   margin: 0.3rem 0 0.6rem;
   color: var(--forest-dark);
-  font: 700 2rem/1 Fraunces, serif;
+  font:
+    700 2rem/1 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.035em;
 }
 
@@ -3299,7 +3488,9 @@ dialog[open] {
 .viewer-title-row h2 {
   max-width: 800px;
   margin: 1.5rem 0;
-  font: 700 clamp(2rem, 4vw, 3.8rem)/1 Fraunces, serif;
+  font:
+    700 clamp(2rem, 4vw, 3.8rem)/1 "Atkinson Hyperlegible",
+    serif;
   letter-spacing: -0.05em;
 }
 
@@ -3323,7 +3514,9 @@ dialog[open] {
   color: rgba(255, 253, 247, 0.82);
   background: var(--ink);
   border-radius: 0.45rem;
-  font: 500 0.54rem DM Mono, monospace;
+  font:
+    500 0.54rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .viewer-table {
@@ -3367,7 +3560,9 @@ dialog[open] {
   background: #fffdf7;
   border: 1px solid var(--line);
   border-radius: 0.55rem;
-  font: 600 0.7rem/1.4 Manrope, sans-serif;
+  font:
+    700 0.7rem/1.4 "Atkinson Hyperlegible",
+    sans-serif;
 }
 
 .worksheet-answer:focus {
@@ -3387,7 +3582,9 @@ dialog[open] {
 
 .submission-heading h3 {
   margin: 0.3rem 0 0;
-  font: 700 1.35rem/1.1 Fraunces, serif;
+  font:
+    700 1.35rem/1.1 "Atkinson Hyperlegible",
+    serif;
 }
 
 .submission-card > p {
@@ -3514,7 +3711,11 @@ dialog[open] {
   padding: 1rem 1.15rem;
   color: var(--white);
   background:
-    radial-gradient(circle at 88% 15%, rgba(211, 229, 88, 0.23), transparent 32%),
+    radial-gradient(
+      circle at 88% 15%,
+      rgba(211, 229, 88, 0.23),
+      transparent 32%
+    ),
     var(--forest-dark);
   border-radius: 1rem;
 }
@@ -3547,14 +3748,18 @@ dialog[open] {
   color: var(--forest-dark);
   background: var(--lime);
   border-radius: 0.7rem;
-  font: 700 0.58rem DM Mono, monospace;
+  font:
+    700 0.58rem "Atkinson Hyperlegible",
+    monospace;
   text-align: center;
   text-transform: uppercase;
 }
 
 .library-count b {
   display: block;
-  font: 700 1.55rem Fraunces, serif;
+  font:
+    700 1.55rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .library-followup .admin-card > p {
@@ -3575,14 +3780,18 @@ dialog[open] {
   color: var(--coral-dark);
   background: var(--coral-soft);
   border-radius: 999px;
-  font: 700 0.52rem DM Mono, monospace;
+  font:
+    700 0.52rem "Atkinson Hyperlegible",
+    monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .route-label b {
   color: var(--forest-dark);
-  font: 700 1rem Fraunces, serif;
+  font:
+    700 1rem "Atkinson Hyperlegible",
+    serif;
 }
 
 .library-followup {
@@ -3609,7 +3818,9 @@ dialog[open] {
   color: var(--forest-dark);
   background: var(--lime);
   border-radius: 50%;
-  font: 700 0.55rem DM Mono, monospace;
+  font:
+    700 0.55rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .manual-library-note p {
@@ -3624,7 +3835,11 @@ dialog[open] {
 
 .assign-card {
   background:
-    radial-gradient(circle at 92% 8%, rgba(246, 111, 82, 0.13), transparent 32%),
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(246, 111, 82, 0.13),
+      transparent 32%
+    ),
     var(--white);
 }
 
@@ -3736,7 +3951,9 @@ dialog[open] {
   color: var(--forest-dark);
   background: #edf3e8;
   border-radius: 999px;
-  font: 700 0.5rem DM Mono, monospace;
+  font:
+    700 0.5rem "Atkinson Hyperlegible",
+    monospace;
 }
 
 .material-tags .material-live-state.assigned {
@@ -3842,7 +4059,10 @@ dialog[open] {
 }
 
 @keyframes toast-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 /* Responsive */
@@ -3876,7 +4096,9 @@ dialog[open] {
   .site-nav a {
     padding: 1rem 0;
     border-bottom: 1px solid var(--line);
-    font: 700 1.35rem Fraunces, serif;
+    font:
+      700 1.35rem "Atkinson Hyperlegible",
+      serif;
   }
 
   .nav-toggle {
@@ -4412,3 +4634,4 @@ dialog[open] {
     transform: none;
   }
 }
+
