@@ -41,6 +41,8 @@ jobs:
           npm run test:browser
       - name: Build public artifact once
         run: npm run build
+      - name: Audit public search pages
+        run: python3 .agents/skills/eduwave-seo/scripts/audit.py --dist dist
       - name: Verify packaged site and all asset checksums
         run: |
           python3 -m http.server 4174 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/eduwave-release.log" 2>&1 &

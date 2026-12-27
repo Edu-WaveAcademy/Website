@@ -110,3 +110,10 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - D:\AI\Eduwave Website | codex/unified-portal-revamp | start 4d29c5c8b482ee21146d3e04e0efd1eec54680b7.
 - User authorized committing, pushing and deploying the reviewed redesign, then testing public PDFs, Soroban and Number Flash at the production domain.
 - Scope includes class and subject routes linked from the reviewed package. Preserve the existing worksheet gate, legacy Apps Script WIP, unrelated skill installation files and separate workflow edits. Run the established Pages gates and verify the exact public revision and browser flows.
+
+
+### 2026-12-28 - EDU-SEO-2026-01 - release checkpoint
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | initial 4d29c5c8b482ee21146d3e04e0efd1eec54680b7 | release base 37a40ea832a9b3b9341b504f9d7db20fb50a76b3.
+- User authorized commit, push, Pages deployment, a live SEO audit and Search Console sitemap submission. The parallel authorized redesign commit already contains the reviewed search pages, metadata, crawler files and production tests. This checkpoint adds the project-local Codex skill and its Pages CI audit step.
+- On an isolated export of 37a40ea with the remaining SEO files, npm test passed all 28 subtests and release smoke, audit.py --dist dist passed 12 HTML pages and 18 public PDFs with zero findings, and the Codex skill validator passed. No Apps Script or unrelated work included. Next check is the exact Pages release, then the live audit and sitemap submission.
