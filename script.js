@@ -4,6 +4,7 @@
 const modules = {
 "src/main.cjs": [function(module, exports, require) {
 const createLearningSite = require('./features/learning/site.cjs');
+const startWorksheetLibrary = require('./features/worksheets/catalog.cjs');
 
 createLearningSite({
   document,
@@ -11,8 +12,11 @@ createLearningSite({
   setTimeout: window.setTimeout.bind(window),
   clearTimeout: window.clearTimeout.bind(window),
 }).start();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => startWorksheetLibrary(document), { once: true });
+} else startWorksheetLibrary(document);
 
-}, {"./features/learning/site.cjs":"src/features/learning/site.cjs"}],
+}, {"./features/learning/site.cjs":"src/features/learning/site.cjs","./features/worksheets/catalog.cjs":"src/features/worksheets/catalog.cjs"}],
 "src/features/learning/site.cjs": [function(module, exports, require) {
 const createLearningExperience = require('./controller.cjs');
 
@@ -44,6 +48,11 @@ module.exports = function createLearningExperience({ document, window, setTimeou
   let challengeSet = null;
   let challengeIndex = 0;
   let challenge = null;
+  let terms = null;
+  let step = 0;
+  let round = 0;
+  const sums = [[5,25,12,32,7], [8,6,21,15,4], [4,17,9,22,8]];
+  const levels = {starter: [3,1,1600], steady: [5,1,1100], stretch: [5,2,900]};
   let drill = null;
   let drillConfig = null;
   let sequence = null;
@@ -70,6 +79,20 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       $('#activity-library').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     });
     $('#soroban-board').addEventListener('click', moveBead);
+    $('#abacus-mode').addEventListener('change', () => {
+      const adding = $('#abacus-mode').value === 'add';
+      $('#abacus-custom-form').hidden = adding;
+      $('#abacus-digits').closest('label').hidden = adding;
+      $('#abacus-equation').hidden = !adding;
+      setText('#abacus-heading', adding ? 'Build a running total' : 'Make the target number');
+      setText('#abacus-new-challenge', adding ? 'Next sum' : 'Next target');
+      terms = adding ? sums[round] : null;
+      step = 0;
+      board = soroban.reset(board);
+      if (adding) showSum(); else showChallenge();
+      renderBoard();
+      setText('#abacus-feedback', '');
+    });
     $('#abacus-digits')?.addEventListener('change', () => {
       challengeSet = createChallengeSet();
       challengeIndex = 0;
@@ -80,6 +103,16 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     });
     $('#abacus-custom-form')?.addEventListener('submit', setCustomTarget);
     $('#abacus-new-challenge').addEventListener('click', () => {
+      if (terms) {
+        round = (round + 1) % sums.length;
+        terms = sums[round];
+        step = 0;
+        board = soroban.reset(board);
+        showSum();
+        renderBoard();
+        setText('#abacus-feedback', 'New sum. Start from zero.');
+        return;
+      }
       if (challenge?.custom) {
         challengeSet = createChallengeSet();
         challengeIndex = 0;
@@ -97,9 +130,10 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       renderBoard();
     });
     $('#abacus-reset').addEventListener('click', () => {
+      if (terms) { step = 0; showSum(); }
       board = soroban.reset(board);
       renderBoard();
-      setText('#abacus-feedback', 'Beads reset. The target is unchanged.');
+      setText('#abacus-feedback', terms ? 'Start the sum again from zero.' : 'Beads reset. The target is unchanged.');
     });
     $('#abacus-check').addEventListener('click', checkAbacus);
     $('#abacus-show-value').addEventListener('change', renderBoard);
@@ -229,7 +263,7 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     const valueOutput = $('#abacus-current-value');
     valueOutput.textContent = showValue ? String(current) : 'Hidden';
     valueOutput.closest('.learning-value-readout').hidden = !showValue;
-    if (focusKey) host.querySelector(`[data-bead-focus="${focusKey}"]`)?.focus();
+    if (focusKey) host.querySelector(`[data-bead-focus="${focusKey}"]`)?.focus({ preventScroll: true });
   }
 
   function moveBead(event) {
@@ -260,8 +294,28 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     renderBoard(focusKey);
   }
 
+  function showSum() {
+    const done = step === terms.length;
+    setText('#abacus-target-count', done ? 'Complete' : `Step ${step+1} of ${terms.length}`);
+    const prompt = done ? 'Finished' : (step ? 'Add ' : 'Set ') + terms[step];
+    setText('#abacus-target', prompt);
+    setText('#abacus-equation', terms.join(' + ') + '   |   ' + prompt);
+  }
+
   function checkAbacus() {
     const value = soroban.getValue(board);
+    if (terms) {
+      if (step === terms.length) return;
+      const expected = terms.slice(0, step + 1).reduce((a,b) => a+b, 0);
+      if (value !== expected) {
+        setText('#abacus-feedback', `Your beads show ${value}. Adjust them and check this step again.`);
+        return;
+      }
+      step++;
+      showSum();
+      setText('#abacus-feedback', step === terms.length ? `Correct! The sum is ${value}.` : `Correct: ${value}. Keep the beads here and add ${terms[step]}.`);
+      return;
+    }
     const correct = value === challenge.target;
     audio.playCue(correct ? 'success' : 'tap');
     setText('#abacus-feedback', correct
@@ -273,11 +327,10 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     clearPending();
     try {
       const base = activity('number-flash').defaultConfig;
+      const [promptCount, digits, revealMs] = levels[$('#flash-level').value];
       const config = validateActivityConfig('number-flash', {
         ...base,
-        promptCount: Number($('#flash-prompt-count').value),
-        digits: Number($('#flash-digits').value),
-        revealMs: Number($('#flash-reveal').value),
+        promptCount, digits, revealMs,
         mode: $('#flash-mode').value,
       });
       audio.unlock();
@@ -312,7 +365,7 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     if (!drill || drill.phase !== 'presenting') return;
     const token = ++runToken;
     const value = drill.current;
-    const revealMs = Number($('#flash-reveal').value);
+    const revealMs = drillConfig.revealMs;
     const mode = drillConfig.mode;
     const hasAudio = mode !== 'visual' && audio.speechAvailable;
     setText('#flash-stage', mode === 'audio' && hasAudio ? 'Listen to the prompt' : formatPrompt(value));
@@ -390,9 +443,8 @@ module.exports = function createLearningExperience({ document, window, setTimeou
   }
 
   function slowDrill() {
-    const input = $('#flash-reveal');
-    input.value = String(Math.min(Number(input.max), Number(input.value) + 300));
-    if (drillConfig) drillConfig.revealMs = Number(input.value);
+    if (!drillConfig) return;
+    drillConfig.revealMs = Math.min(5000, drillConfig.revealMs + 300);
     if (drill && drill.phase === 'presenting') {
       clearPending();
       presentPrompt();
@@ -450,7 +502,8 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     $('#flash-answer-form').hidden = phase !== 'awaiting_answer';
     const active = ['countdown', 'presenting', 'gap', 'paused'].includes(phase);
     $('#flash-slower').hidden = !active;
-    $('#flash-slower').disabled = !active || Number($('#flash-reveal').value) >= Number($('#flash-reveal').max);
+    $('#flash-slower').disabled = !active || drillConfig.revealMs >= 5000;
+    $('#flash-level').disabled = $('#flash-mode').disabled = !['idle','review'].includes(phase);
     $('#flash-visual').hidden = !drillConfig || drillConfig.mode === 'visual';
   }
 
@@ -948,6 +1001,127 @@ module.exports = {
   setValue,
   toggleHeavenBead,
 };
+
+}, {}],
+"src/features/worksheets/catalog.cjs": [function(module, exports, require) {
+const groups = [
+  ['10', 'english', 'English Language & Literature', 2, 8],
+  ['10', 'english-communication', 'English Communicative', 4, 6],
+  ['10', 'hindi', 'Hindi A', 2, 8],
+  ['10', 'hindi-b', 'Hindi B', 2, 8],
+  ['10', 'mathematics', 'Mathematics (Standard)', 2, 8],
+  ['10', 'science', 'Science', 2, 21],
+  ['10', 'social-science', 'Social Science', 2, 8],
+  ['12', 'business-studies', 'Business Studies', 2, 8],
+  ['12', 'english', 'English Core', 2, 8],
+];
+
+const samplePath = (grade, key, number) => `samples/class-${grade}-${key}-paper-${number}.pdf`;
+
+module.exports = function startWorksheetLibrary(document) {
+  const classFilter = document.querySelector('#worksheet-class');
+  if (!classFilter) return;
+  const subjectFilter = document.querySelector('#worksheet-subject');
+  const results = document.querySelector('#worksheet-results');
+  const more = document.querySelector('#worksheet-more');
+  const form = document.querySelector('#worksheet-access');
+  const status = document.querySelector('#worksheet-status');
+  const extended = document.querySelector('#worksheet-extended');
+  const endpoint = document.querySelector('[name="worksheet-service"]').content;
+  const enabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  let access;
+  form.hidden = !enabled;
+  async function api(body) {
+    const response = await fetch(endpoint, {
+      method: 'POST', body: JSON.stringify(body), credentials: 'omit',
+      signal: AbortSignal.timeout(45000),
+    });
+    if (!response.ok) throw Error('The library is temporarily unavailable.');
+    const result = await response.json();
+    if (!result.ok) throw Error(result.message);
+    return result;
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    if (button.disabled) return;
+    button.disabled = true;
+    status.textContent = 'Opening the library...';
+    const fields = new FormData(form);
+    try {
+      access = await api({ action: 'unlock', email: fields.get('email'), phone: fields.get('phone'),
+        city: fields.get('city'), guardian: fields.has('guardian'), updates: fields.has('updates') });
+      form.reset();
+      form.hidden = true;
+      status.textContent = 'Library unlocked for this visit.';
+      render();
+    } catch (error) {
+      status.textContent = error.message;
+    } finally { button.disabled = false; }
+  });
+  function option(select, value, label) {
+    const el = document.createElement('option');
+    el.value = value;
+    el.textContent = label;
+    select.append(el);
+  }
+  function subjects() {
+    subjectFilter.replaceChildren();
+    for (const [grade, key, name] of groups) {
+      if (grade === classFilter.value) option(subjectFilter, key, name);
+    }
+    render();
+  }
+  function render() {
+    const group = groups.find(([grade, key]) => grade === classFilter.value && key === subjectFilter.value);
+    if (!group) return;
+    const [grade, key, name, second, extra] = group;
+    const links = [1, second].map(number => {
+      const link = document.createElement('a');
+      link.href = samplePath(grade, key, number);
+      link.download = '';
+      link.textContent = `Download Paper ${number} (PDF)`;
+      return link;
+    });
+    results.replaceChildren(...links);
+    more.textContent = enabled ? `${extra} more resources for ${name} in the extended library.`
+      : `${extra} more ${name} resources are being prepared for the extended library.`;
+    if (second !== 2) more.append(' Papers 2 and 3 are unavailable for this course.');
+    extended.replaceChildren();
+    for (const entry of access?.items ?? []) {
+      if (entry.grade !== grade || entry.subject !== key) continue;
+      const row = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'button button-outline';
+      button.textContent = entry.title;
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        status.textContent = 'Preparing your PDF...';
+        try {
+          const file = await api({ action: 'download', token: access.token, key: entry.key });
+          const bytes = Uint8Array.from(atob(file.data), c => c.charCodeAt(0));
+          const url = URL.createObjectURL(new Blob([bytes], {type: 'application/pdf'}));
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = entry.key + '.pdf';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          status.textContent = 'Download ready.';
+        } catch (error) { status.textContent = error.message; }
+        finally { button.disabled = false; }
+      });
+      row.append(button);
+      extended.append(row);
+    }
+  }
+  for (const grade of new Set(groups.map(group => group[0]))) option(classFilter, grade, `Class ${grade}`);
+  classFilter.addEventListener('change', subjects);
+  subjectFilter.addEventListener('change', render);
+  subjects();
+};
+module.exports.publicSamples = () => groups.flatMap(([grade, key, , second]) =>
+  [1, second].map(number => samplePath(grade, key, number)));
 
 }, {}]
 };

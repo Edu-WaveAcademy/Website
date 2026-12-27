@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
     const base = process.env.UI_TEST_URL || 'http://localhost:4173';
     await page.goto(base);
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Abacus', 'Learning']);
+    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Abacus', 'Learning', 'Worksheets']);
     assert.equal(await page.locator('#learning-lab').isVisible(), false);
     await navigation.getByRole('link', { name: 'Abacus', exact: true }).click();
     await page.waitForURL('**/#abacus');
@@ -81,6 +81,37 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#abacus-current-value').isVisible(), true);
     assert.equal(await page.locator('#abacus-current-value').textContent(), '37');
 
+    await page.setViewportSize({width: 740, height: 320});
+    await page.locator('#abacus-mode').selectOption('add');
+    const board = page.locator('#soroban-board');
+    await board.scrollIntoViewIfNeeded();
+    assert.ok((await board.boundingBox()).height <= 280);
+    assert.notEqual(await page.locator('.practice-header').evaluate(el => getComputedStyle(el).position), 'sticky');
+    await page.locator('#abacus-check').click();
+    assert.match(await page.locator('#abacus-feedback').textContent(), /again/);
+    await page.locator('[data-bead-focus="h-4"]').click();
+    await page.locator('#abacus-check').click();
+    assert.equal(await page.locator('#abacus-target').textContent(), 'Add 25');
+    assert.equal(await page.locator('#abacus-current-value').textContent(), '5');
+    await page.locator('[data-bead-focus="h-4"]').click();
+    await page.locator('[data-bead-focus="e-3-2"]').click();
+    await page.locator('#abacus-check').click();
+    assert.equal(await page.locator('#abacus-target').textContent(), 'Add 12');
+    assert.equal(await page.locator('#abacus-current-value').textContent(), '30');
+    for (const [total, moves] of [
+      [42, ['e-3-3', 'e-4-1']],
+      [74, ['h-3', 'e-3-2', 'e-4-3']],
+      [81, ['e-3-2', 'e-4-1']],
+    ]) {
+      for (const move of moves) await page.locator(`[data-bead-focus="${move}"]`).click();
+      await page.locator('#abacus-check').click();
+      assert.equal(await page.locator('#abacus-current-value').textContent(), String(total));
+    }
+    assert.match(await page.locator('#abacus-feedback').textContent(), /sum is 81/);
+    await page.locator('#abacus-reset').click();
+    assert.equal(await page.locator('#abacus-target').textContent(), 'Set 5');
+    await page.setViewportSize({width: 1280, height: 900});
+
     await page.locator('[data-activity-back]').click();
     await navigation.getByRole('link', { name: 'Learning', exact: true }).click();
     await page.waitForURL('**/#learning');
@@ -88,13 +119,8 @@ const { chromium } = require('playwright');
     await page.getByRole('tab', { name: 'Number flash' }).focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#flash-panel').isVisible(), true);
-    await page.locator('#flash-prompt-count').selectOption('3');
+    await page.locator('#flash-level').selectOption('starter');
     await page.locator('#flash-mode').selectOption('visual');
-    await page.locator('#flash-reveal').evaluate((input) => {
-      input.value = '300';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-    });
     await page.locator('#flash-start').click();
     await page.locator('#flash-pause').click();
     assert.equal(await page.locator('#flash-stage').textContent(), 'Paused');
@@ -112,6 +138,16 @@ const { chromium } = require('playwright');
     });
     assert.match(await page.locator('#flash-feedback').textContent(), /tab is hidden/);
     await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, value: false }));
+
+    await page.locator('#worksheet-class').selectOption('12');
+    assert.equal(await page.locator('#worksheet-subject option').count(), 2);
+    const sample = page.getByRole('link', {name: 'Download Paper 2 (PDF)'});
+    const response = await page.request.get(new URL(await sample.getAttribute('href'), page.url()).href);
+    assert.equal(response.status(), 200);
+    assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-');
+    await page.locator('#worksheet-class').selectOption('10');
+    await page.locator('#worksheet-subject').selectOption('english-communication');
+    assert.equal(await page.getByRole('link', {name:'Download Paper 4 (PDF)'}).count(), 1);
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     assert.equal(

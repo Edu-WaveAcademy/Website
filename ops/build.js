@@ -22,6 +22,14 @@ for (const [source, attribute] of [['style.css', 'href'], ['script.js', 'src']])
 }
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.cpSync(path.join(root, 'images'), path.join(out, 'images'), { recursive: true });
+const samples = require('../src/features/worksheets/catalog.cjs').publicSamples();
+for (const file of samples) {
+  const source = path.join(root, file);
+  if (!fs.lstatSync(source).isFile()) throw new Error(`Invalid public sample: ${file}`);
+  const target = path.join(out, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(source, target);
+}
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 fs.writeFileSync(path.join(out, 'healthz'), 'ok\n');
 const hashes = {};

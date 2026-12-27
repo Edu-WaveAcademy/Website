@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#17352c" />
+    <meta name="worksheet-service" content="" />
     <meta
       name="description"
       content="Practise maths with Eduwave. Build numbers on the interactive abacus and sharpen your mental maths with Number Flash."
@@ -30,6 +31,7 @@
       <nav id="practice-nav" class="practice-nav" aria-label="Main navigation">
         <a href="#abacus">Abacus</a>
         <a href="#learning">Learning</a>
+        <a href="#worksheets">Worksheets</a>
       </nav>
     </header>
 
@@ -157,7 +159,7 @@
               <div class="learning-panel-heading">
                 <div>
                   <p class="practice-eyebrow">Move each bead to the beam</p>
-                  <h3>Make the target number</h3>
+                  <h3 id="abacus-heading">Make the target number</h3>
                   <p>Tap any bead just like a real Soroban: lower beads slide together toward or away from the beam (1 each), and the top bead is 5.</p>
                 </div>
                 <div class="learning-target" aria-live="polite">
@@ -165,6 +167,9 @@
                 </div>
               </div>
               <div class="soroban-toolbar">
+                <label class="soroban-field">Practice level
+                  <select id="abacus-mode"><option value="intro">1. Set a number</option><option value="add">2. Add on the beads</option></select>
+                </label>
                 <label class="soroban-field" for="abacus-digits">
                   <span>Target range</span>
                   <select id="abacus-digits">
@@ -188,6 +193,7 @@
               </div>
               <p id="soroban-state-note" class="soroban-state-note">Honey-maple beads with a check touch the beam and count. Dark-walnut beads rest away from the beam. The coral outline only shows keyboard focus.</p>
               <div class="learning-value-readout" hidden><span>Current value</span><output id="abacus-current-value">Hidden</output></div>
+              <p id="abacus-equation" class="sum-strip" aria-live="polite" hidden></p>
               <div id="soroban-board" class="soroban-board" role="group" aria-label="Five-rod digital Soroban" aria-describedby="soroban-state-note"></div>
               <div class="learning-actions">
                 <button id="abacus-check" class="button button-ink" type="button">Check number</button>
@@ -203,21 +209,14 @@
                 <div><p class="practice-eyebrow">Watch or listen</p><h3>Keep the running total</h3><p>Each number clears before the next one. Switch to visual prompts whenever you need.</p></div>
               </div>
               <div class="flash-settings">
-                <label>How many prompts?
-                  <select id="flash-prompt-count"><option value="3">3 prompts</option><option value="5" selected>5 prompts</option><option value="8">8 prompts</option><option value="10">10 prompts</option></select>
-                </label>
-                <label>Digits per number
-                  <select id="flash-digits"><option value="1">1 digit</option><option value="2">2 digits</option><option value="3">3 digits</option></select>
+                <label>Practice level
+                  <select id="flash-level"><option value="starter">Starter: 3 single digits</option><option value="steady">Builder: 5 single digits</option><option value="stretch">Challenge: 5 two-digit numbers</option></select>
                 </label>
                 <label>Prompt style
                   <select id="flash-mode"><option value="visual">Visual</option><option value="audio">Spoken</option><option value="both">Visual + spoken</option></select>
                 </label>
-                <label>Time to see each number
-                  <input id="flash-reveal" type="range" min="300" max="5000" step="100" value="1200" />
-                  <span class="flash-range-value">Adjustable from quick to relaxed</span>
-                </label>
               </div>
-              <div id="flash-stage" class="flash-stage" role="status" aria-live="polite" aria-atomic="true">Choose settings and start when ready.</div>
+              <div id="flash-stage" class="flash-stage" role="status" aria-live="polite" aria-atomic="true">Start with three numbers. Keep their total in your head.</div>
               <div class="learning-actions flash-actions">
                 <button id="flash-start" class="button button-ink" type="button">Start practice</button>
                 <button id="flash-pause" class="button button-outline" type="button" hidden>Pause</button>
@@ -235,6 +234,31 @@
             <p class="learning-privacy">Open practice is temporary. No account, score history, or academy record is created.</p>
           </div>
         </div>
+      </section>
+      <section id="worksheets" class="activity-library worksheet-library" aria-labelledby="worksheet-title">
+        <p class="practice-eyebrow">Printable practice</p>
+        <h2 id="worksheet-title">Papers by class and subject</h2>
+        <p>Download two free sample papers per subject. No contact details needed.</p>
+        <div class="worksheet-filters">
+          <label>Class<select id="worksheet-class"></select></label>
+          <label>Subject<select id="worksheet-subject"></select></label>
+        </div>
+        <div id="worksheet-results" class="worksheet-results" aria-live="polite"></div>
+        <p id="worksheet-more" class="worksheet-more"></p>
+        <form id="worksheet-access" hidden>
+          <h3>Get the rest of the papers</h3>
+          <p>Parents or guardians only. Eduwave records these details to provide library access. Academy updates are optional. For questions or deletion requests, email <a href="mailto:studywitheduwaveacademy@gmail.com">the academy</a>.</p>
+          <div class="worksheet-filters">
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="24" required /></label>
+            <label>City<input name="city" autocomplete="address-level2" maxlength="80" required /></label>
+          </div>
+          <p><label><input type="checkbox" name="guardian" required /> I am a parent or guardian requesting access.</label></p>
+          <p><label><input type="checkbox" name="updates" /> Send me Eduwave updates.</label></p>
+          <button class="button button-ink" type="submit">Unlock worksheets</button>
+        </form>
+        <p id="worksheet-status" role="status"></p>
+        <ul id="worksheet-extended"></ul>
       </section>
     </main>
 

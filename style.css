@@ -581,6 +581,30 @@ h3 {
   scrollbar-color: var(--forest) var(--paper-deep);
 }
 
+.sum-strip { font-size: 1.1rem; font-weight: 750; color: var(--forest-dark); padding: .5rem; }
+#soroban-panel [hidden] { display: none; }
+.worksheet-library { padding-block: 2rem 4rem; scroll-margin-top: 6rem; }
+.worksheet-library h2 { margin-block: .3rem; color: var(--forest-dark); }
+.worksheet-filters, .worksheet-results { display: flex; flex-wrap: wrap; gap: .85rem; margin-block: 1rem; }
+.worksheet-filters label { display: grid; gap: .35rem; font-weight: 700; width: min(100%, 15rem); }
+.worksheet-filters select { width: 100%; padding: .6rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); color: var(--ink); }
+.worksheet-results a { background: #164236; color: #fff; padding: .7rem 1rem; border-radius: .6rem; }
+.worksheet-more { color: var(--forest-dark); }
+.worksheet-filters input { padding: .6rem; border: 1px solid var(--line); border-radius: .6rem; }
+#worksheet-access { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+#worksheet-extended { display: grid; gap: .5rem; padding-left: 0; list-style: none; }
+@media (max-width: 500px) {
+  body .practice-header { grid-template-columns: 1fr; gap: .2rem; padding-block: .3rem; }
+  body .practice-nav { justify-content: start; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  body .practice-header { position: relative; }
+  #soroban-board { --bead-h: clamp(24px, 7svh, 33px); --travel: 14px; --beam-h: 11px; padding-block: 0; }
+  #soroban-board .soroban-frame { padding: 6px; }
+  #soroban-board .soroban-shell { max-width: 37rem; }
+  #soroban-board .soroban-values.is-hidden { display: none; }
+}
+
 .soroban-shell {
   width: 100%;
   min-width: 18rem;

@@ -13,6 +13,11 @@ module.exports = function createLearningExperience({ document, window, setTimeou
   let challengeSet = null;
   let challengeIndex = 0;
   let challenge = null;
+  let terms = null;
+  let step = 0;
+  let round = 0;
+  const sums = [[5,25,12,32,7], [8,6,21,15,4], [4,17,9,22,8]];
+  const levels = {starter: [3,1,1600], steady: [5,1,1100], stretch: [5,2,900]};
   let drill = null;
   let drillConfig = null;
   let sequence = null;
@@ -39,6 +44,20 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       $('#activity-library').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     });
     $('#soroban-board').addEventListener('click', moveBead);
+    $('#abacus-mode').addEventListener('change', () => {
+      const adding = $('#abacus-mode').value === 'add';
+      $('#abacus-custom-form').hidden = adding;
+      $('#abacus-digits').closest('label').hidden = adding;
+      $('#abacus-equation').hidden = !adding;
+      setText('#abacus-heading', adding ? 'Build a running total' : 'Make the target number');
+      setText('#abacus-new-challenge', adding ? 'Next sum' : 'Next target');
+      terms = adding ? sums[round] : null;
+      step = 0;
+      board = soroban.reset(board);
+      if (adding) showSum(); else showChallenge();
+      renderBoard();
+      setText('#abacus-feedback', '');
+    });
     $('#abacus-digits')?.addEventListener('change', () => {
       challengeSet = createChallengeSet();
       challengeIndex = 0;
@@ -49,6 +68,16 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     });
     $('#abacus-custom-form')?.addEventListener('submit', setCustomTarget);
     $('#abacus-new-challenge').addEventListener('click', () => {
+      if (terms) {
+        round = (round + 1) % sums.length;
+        terms = sums[round];
+        step = 0;
+        board = soroban.reset(board);
+        showSum();
+        renderBoard();
+        setText('#abacus-feedback', 'New sum. Start from zero.');
+        return;
+      }
       if (challenge?.custom) {
         challengeSet = createChallengeSet();
         challengeIndex = 0;
@@ -66,9 +95,10 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       renderBoard();
     });
     $('#abacus-reset').addEventListener('click', () => {
+      if (terms) { step = 0; showSum(); }
       board = soroban.reset(board);
       renderBoard();
-      setText('#abacus-feedback', 'Beads reset. The target is unchanged.');
+      setText('#abacus-feedback', terms ? 'Start the sum again from zero.' : 'Beads reset. The target is unchanged.');
     });
     $('#abacus-check').addEventListener('click', checkAbacus);
     $('#abacus-show-value').addEventListener('change', renderBoard);
@@ -198,7 +228,7 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     const valueOutput = $('#abacus-current-value');
     valueOutput.textContent = showValue ? String(current) : 'Hidden';
     valueOutput.closest('.learning-value-readout').hidden = !showValue;
-    if (focusKey) host.querySelector(`[data-bead-focus="${focusKey}"]`)?.focus();
+    if (focusKey) host.querySelector(`[data-bead-focus="${focusKey}"]`)?.focus({ preventScroll: true });
   }
 
   function moveBead(event) {
@@ -229,8 +259,28 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     renderBoard(focusKey);
   }
 
+  function showSum() {
+    const done = step === terms.length;
+    setText('#abacus-target-count', done ? 'Complete' : `Step ${step+1} of ${terms.length}`);
+    const prompt = done ? 'Finished' : (step ? 'Add ' : 'Set ') + terms[step];
+    setText('#abacus-target', prompt);
+    setText('#abacus-equation', terms.join(' + ') + '   |   ' + prompt);
+  }
+
   function checkAbacus() {
     const value = soroban.getValue(board);
+    if (terms) {
+      if (step === terms.length) return;
+      const expected = terms.slice(0, step + 1).reduce((a,b) => a+b, 0);
+      if (value !== expected) {
+        setText('#abacus-feedback', `Your beads show ${value}. Adjust them and check this step again.`);
+        return;
+      }
+      step++;
+      showSum();
+      setText('#abacus-feedback', step === terms.length ? `Correct! The sum is ${value}.` : `Correct: ${value}. Keep the beads here and add ${terms[step]}.`);
+      return;
+    }
     const correct = value === challenge.target;
     audio.playCue(correct ? 'success' : 'tap');
     setText('#abacus-feedback', correct
@@ -242,11 +292,10 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     clearPending();
     try {
       const base = activity('number-flash').defaultConfig;
+      const [promptCount, digits, revealMs] = levels[$('#flash-level').value];
       const config = validateActivityConfig('number-flash', {
         ...base,
-        promptCount: Number($('#flash-prompt-count').value),
-        digits: Number($('#flash-digits').value),
-        revealMs: Number($('#flash-reveal').value),
+        promptCount, digits, revealMs,
         mode: $('#flash-mode').value,
       });
       audio.unlock();
@@ -281,7 +330,7 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     if (!drill || drill.phase !== 'presenting') return;
     const token = ++runToken;
     const value = drill.current;
-    const revealMs = Number($('#flash-reveal').value);
+    const revealMs = drillConfig.revealMs;
     const mode = drillConfig.mode;
     const hasAudio = mode !== 'visual' && audio.speechAvailable;
     setText('#flash-stage', mode === 'audio' && hasAudio ? 'Listen to the prompt' : formatPrompt(value));
@@ -359,9 +408,8 @@ module.exports = function createLearningExperience({ document, window, setTimeou
   }
 
   function slowDrill() {
-    const input = $('#flash-reveal');
-    input.value = String(Math.min(Number(input.max), Number(input.value) + 300));
-    if (drillConfig) drillConfig.revealMs = Number(input.value);
+    if (!drillConfig) return;
+    drillConfig.revealMs = Math.min(5000, drillConfig.revealMs + 300);
     if (drill && drill.phase === 'presenting') {
       clearPending();
       presentPrompt();
@@ -419,7 +467,8 @@ module.exports = function createLearningExperience({ document, window, setTimeou
     $('#flash-answer-form').hidden = phase !== 'awaiting_answer';
     const active = ['countdown', 'presenting', 'gap', 'paused'].includes(phase);
     $('#flash-slower').hidden = !active;
-    $('#flash-slower').disabled = !active || Number($('#flash-reveal').value) >= Number($('#flash-reveal').max);
+    $('#flash-slower').disabled = !active || drillConfig.revealMs >= 5000;
+    $('#flash-level').disabled = $('#flash-mode').disabled = !['idle','review'].includes(phase);
     $('#flash-visual').hidden = !drillConfig || drillConfig.mode === 'visual';
   }
 

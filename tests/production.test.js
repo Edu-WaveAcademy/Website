@@ -105,6 +105,9 @@ const { check } = require("../ops/smoke");
   const script = Object.keys(manifest.files).find((file) => /^script\.[a-f0-9]{12}\.js$/.test(file));
   const stylesheet = Object.keys(manifest.files).find((file) => /^style\.[a-f0-9]{12}\.css$/.test(file));
   assert.ok(script && stylesheet);
+  assert.equal(Object.keys(manifest.files).filter(file => /\.pdf$/i.test(file)).length, 18);
+  assert.ok(Object.keys(manifest.files).filter(file => /\.pdf$/i.test(file)).every(file => file.startsWith('samples/')));
+  assert.equal(fs.existsSync('dist/worksheet-service'), false);
   for (const file of ["apps-script", "src", "tests", "README.md", "ui"])
     assert.equal(fs.existsSync("dist/" + file), false);
   const bundledScript = fs.readFileSync(path.join("dist", script), "utf8");
