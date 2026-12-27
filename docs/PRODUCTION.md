@@ -1,5 +1,15 @@
 # Eduwave production deployment
 
+## Public learning site
+
+Eduwave Academy serves the public site at `https://eduwaveacademy.in/` through GitHub Pages. Sample papers, abacus and Number Flash are static. They work independently of Apps Script, Sheets and Drive. The downloadable catalog currently covers Classes 10 and 12. For the separate guardian worksheet service, follow the acceptance and rollback steps in [the worksheet runbook](EDU-MAT-2026-02.md).
+
+Release the reviewed revision through **Production readiness** with `deploy_pages=true`. The workflow builds the public artifact, runs browser and container checks, and verifies the published revision and file hashes. Retain the last known-good revision for rollback. After promotion, repeat the smoke check against the custom domain and open a sample PDF and each game on a phone.
+
+Investigate delivery failures by checking the Pages release and custom-domain HTTPS first, then compare the published revision and asset hashes. Roll back by promoting the last known-good revision through the same workflow. Use lightweight availability checks for the homepage and `/healthz`. Reserve full PDF checksum checks for releases and incident diagnosis.
+
+## Legacy portal infrastructure
+
 Prepared 2026-09-08. **This is a release preparation, not an operational production certification.** No cloud, cluster, domain, monitoring account, backup destination or staging backend was supplied. No infrastructure was provisioned and no deployment was performed. Existing uncommitted application/UI refactors are preserved. Treat the entire reviewed release, including those files, as the deployment unit.
 
 ## 1. Infrastructure architecture

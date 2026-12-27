@@ -7,9 +7,18 @@
     <meta name="worksheet-service" content="https://script.google.com/macros/s/AKfycbyzWKwFb5am0sD-H264G62g-Px9d0L7kuRxTI9Cll0EDq2xwmFZ7tGo8IMffkwD2Uo1Xw/exec" />
     <meta
       name="description"
-      content="Practise maths with Eduwave. Build numbers on the interactive abacus and sharpen your mental maths with Number Flash."
+      content="Download free Class 10 and Class 12 sample papers by subject. Younger learners can practise maths with the interactive abacus and Number Flash."
     />
-    <title>Eduwave Practice | Interactive Maths Worksheets</title>
+    <title>Class 10 &amp; 12 Sample Papers and Maths Practice | Eduwave Academy</title>
+    <link rel="canonical" href="https://eduwaveacademy.in/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eduwave Academy" />
+    <meta property="og:url" content="https://eduwaveacademy.in/" />
+    <meta property="og:title" content="Sample Papers and Maths Practice | Eduwave Academy" />
+    <meta property="og:description" content="Download Class 10 and Class 12 sample papers or practise with the interactive abacus and Number Flash." />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":"Eduwave Academy","url":"https://eduwaveacademy.in/"}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,13 +29,12 @@
     <script src="script.js" defer></script>
   </head>
   <body class="practice-site">
-    <a class="skip-link" href="#main-content">Skip to practice library</a>
-    <div class="practice-grain" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="practice-header" id="top">
-      <a class="practice-brand" href="#top" aria-label="Eduwave Practice home">
+      <a class="practice-brand" href="#top" aria-label="Eduwave Academy home">
         <span class="practice-brand-mark" aria-hidden="true">e</span>
-        <span><strong>eduwave</strong><small>practice lab</small></span>
+        <span><strong>eduwave</strong><small>academy</small></span>
       </a>
       <nav id="practice-nav" class="practice-nav" aria-label="Main navigation">
         <a href="#abacus">Abacus</a>
@@ -39,56 +47,80 @@
       <section class="practice-hero" aria-labelledby="practice-title">
         <div class="practice-hero-inner">
           <div class="practice-hero-copy">
-            <p class="practice-kicker"><span></span> Maths you can move through</p>
-            <h1 id="practice-title">Worksheets that<br /><em>come alive.</em></h1>
+            <h1 id="practice-title">Make time<br />to <em>practise.</em></h1>
             <p class="practice-hero-lede">
-              Tap, try, listen, and work it out. Eduwave turns practice into
-              small interactive activities that respond as you learn.
+              Find sample papers for exam revision. For younger learners, build numbers on the abacus or try a quick mental maths round.
             </p>
             <div class="practice-hero-actions">
-              <a class="practice-button practice-button-lime" href="#activity-library">Explore activities <span aria-hidden="true">&darr;</span></a>
-              <span class="practice-open-note"><i aria-hidden="true"></i> Open practice. No account needed.</span>
-            </div>
-            <div class="practice-proof" aria-label="Practice features">
-              <span>Try at your pace</span><i aria-hidden="true"></i>
-              <span>Instant feedback</span><i aria-hidden="true"></i>
-              <span>Nothing saved</span>
+              <a class="practice-button practice-button-lime" href="#worksheets">Browse sample papers <span aria-hidden="true">&darr;</span></a>
+              <a class="practice-hero-link" href="#activity-library">Play maths games <span aria-hidden="true">&darr;</span></a>
             </div>
           </div>
-
-          <div class="practice-hero-art" aria-hidden="true">
-            <div class="practice-orbit practice-orbit-one"></div>
-            <div class="practice-orbit practice-orbit-two"></div>
-            <div class="practice-note-card practice-note-top">
-              <span class="practice-note-label">TODAY'S PRACTICE</span>
-              <strong>Think it.<br />Try it.</strong>
-              <span class="practice-note-mark">01 / 02</span>
-            </div>
-            <div class="practice-number-tile practice-number-one">7</div>
-            <div class="practice-number-tile practice-number-two">+ 5</div>
-            <div class="practice-number-tile practice-number-three">?</div>
-            <div class="practice-mini-beads" aria-hidden="true">
-              <span></span><span></span><span class="is-on"></span><span></span>
-              <span></span><span class="is-on"></span><span></span><span></span>
-              <span class="is-on"></span><span></span><span></span><span></span>
-            </div>
-            <div class="practice-note-card practice-note-bottom">
-              <span class="practice-note-star" aria-hidden="true">*</span>
-              <span>Learning by doing</span>
-            </div>
+          <div class="paper-index">
+            <h2>Exam paper index</h2>
+            <a class="paper-index-row" href="?class=10#worksheets">
+              <strong>Class 10</strong>
+              <span>Maths, science, languages and more</span>
+              <span class="paper-index-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="paper-index-row" href="?class=12#worksheets">
+              <strong>Class 12</strong>
+              <span>English Core and Business Studies</span>
+              <span class="paper-index-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
-        <div class="practice-hero-index" aria-hidden="true"><span>01</span><i></i> THE PRACTICE ROOM</div>
+      </section>
+
+      <section id="worksheets" class="activity-library worksheet-library" aria-labelledby="worksheet-title">
+        <div class="practice-section-head">
+          <div>
+            <h2 id="worksheet-title">Sample papers</h2>
+            <p class="worksheet-intro">Free, printable PDFs for Classes 10 and 12. Choose a class and subject to find the papers you need.</p>
+            <!-- class-paper-links -->
+          </div>
+        </div>
+        <div class="worksheet-browser">
+          <div id="worksheet-filters" class="worksheet-filters" hidden>
+            <label>Class<select id="worksheet-class"></select></label>
+            <label>Subject<select id="worksheet-subject"></select></label>
+          </div>
+          <div class="worksheet-downloads">
+            <h3 id="worksheet-selection" hidden></h3>
+            <div id="worksheet-results" class="worksheet-results"></div>
+            <p id="worksheet-more" class="worksheet-more" role="status"></p>
+            <noscript>
+              <p>Enable JavaScript to browse every subject, or download one of these papers directly.</p>
+              <div class="worksheet-results">
+                <a href="samples/class-10-mathematics-paper-1.pdf" download>Class 10 Mathematics (PDF)</a>
+                <a href="samples/class-12-english-paper-1.pdf" download>Class 12 English Core (PDF)</a>
+              </div>
+            </noscript>
+          </div>
+        </div>
+        <form id="worksheet-access" hidden>
+          <h3>Get the rest of the papers</h3>
+          <p>Parents or guardians only. Eduwave records these details to provide library access. Academy updates are optional. For questions or deletion requests, email <a href="mailto:studywitheduwaveacademy@gmail.com">the academy</a>.</p>
+          <div class="worksheet-filters">
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="24" required /></label>
+            <label>City<input name="city" autocomplete="address-level2" maxlength="80" required /></label>
+          </div>
+          <p><label><input type="checkbox" name="guardian" required /> I am a parent or guardian requesting access.</label></p>
+          <p><label><input type="checkbox" name="updates" /> Send me Eduwave updates.</label></p>
+          <button class="button button-ink" type="submit">Unlock worksheets</button>
+        </form>
+        <p id="worksheet-status" role="status"></p>
+        <ul id="worksheet-extended"></ul>
       </section>
 
       <section id="activity-library" class="activity-library" aria-labelledby="library-title">
         <div class="practice-section-head">
           <div>
-            <p class="practice-eyebrow">Choose your next move / 01</p>
-            <h2 id="library-title">Pick a worksheet.<br /><span>Make it yours.</span></h2>
+            <h2 id="library-title">Maths practice</h2>
           </div>
           <p class="practice-section-copy">
-            Build numbers on the abacus or practise mental addition with a quick number drill.
+            Hands-on number games for younger learners. Start a round without an account.
           </p>
         </div>
 
@@ -105,7 +137,7 @@
             </div>
             <div class="activity-card-body">
               <h3 id="abacus-title">Abacus</h3>
-              <p>Slide beads on a digital Soroban to build a target number or try a number of your own.</p>
+              <p>Use the free online abacus to practise place value and addition. Move the beads to build a target number or try a number of your own.</p>
               <button class="activity-launch" type="button" data-launch-activity="abacus-represent">
                 Open the abacus <span aria-hidden="true">&rarr;</span>
               </button>
@@ -120,7 +152,7 @@
               <span class="flash-preview-number">4</span>
             </div>
             <div class="activity-card-body">
-              <h3 id="learning-title">Learning</h3>
+              <h3 id="learning-title">Number Flash</h3>
               <p>Practise mental addition with Number Flash. Watch or listen to the numbers and keep a running total.</p>
               <button class="activity-launch" type="button" data-launch-activity="number-flash">
                 Start a number drill <span aria-hidden="true">&rarr;</span>
@@ -130,24 +162,11 @@
         </div>
       </section>
 
-      <section id="how-it-works" class="practice-how" aria-labelledby="how-title">
-        <div class="practice-how-heading">
-          <p class="practice-eyebrow">No pressure, just practice / 02</p>
-          <h2 id="how-title">A little more like<br /><em>being in class.</em></h2>
-        </div>
-        <div class="practice-how-steps">
-          <article><span>01</span><h3>Choose an activity</h3><p>Pick the kind of practice you want to try.</p></article>
-          <article><span>02</span><h3>Work it out</h3><p>Move beads or keep up with the number prompts.</p></article>
-          <article><span>03</span><h3>Check and repeat</h3><p>Get an answer right away. Start another round whenever you like.</p></article>
-        </div>
-      </section>
-
       <section id="learning-lab" class="learning-workspace" aria-labelledby="workspace-title" hidden>
         <div class="learning-workspace-inner">
-          <button class="workspace-back" type="button" data-activity-back><span aria-hidden="true">&larr;</span> Back to worksheets</button>
+          <button class="workspace-back" type="button" data-activity-back><span aria-hidden="true">&larr;</span> Back to maths practice</button>
           <div class="workspace-heading">
-            <div><p class="practice-eyebrow">Your practice page / 03</p><h2 id="workspace-title">Let's try it.</h2></div>
-            <p>Use the controls at your pace. Your open practice is not saved.</p>
+            <h2 id="workspace-title">Maths practice</h2>
           </div>
           <div class="learning-lab-card">
             <div class="learning-tabs" role="tablist" aria-label="Choose a practice activity">
@@ -235,38 +254,13 @@
           </div>
         </div>
       </section>
-      <section id="worksheets" class="activity-library worksheet-library" aria-labelledby="worksheet-title">
-        <p class="practice-eyebrow">Printable practice</p>
-        <h2 id="worksheet-title">Papers by class and subject</h2>
-        <p>Download two free sample papers per subject. No contact details needed.</p>
-        <div class="worksheet-filters">
-          <label>Class<select id="worksheet-class"></select></label>
-          <label>Subject<select id="worksheet-subject"></select></label>
-        </div>
-        <div id="worksheet-results" class="worksheet-results" aria-live="polite"></div>
-        <p id="worksheet-more" class="worksheet-more"></p>
-        <form id="worksheet-access" hidden>
-          <h3>Get the rest of the papers</h3>
-          <p>Parents or guardians only. Eduwave records these details to provide library access. Academy updates are optional. For questions or deletion requests, email <a href="mailto:studywitheduwaveacademy@gmail.com">the academy</a>.</p>
-          <div class="worksheet-filters">
-            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-            <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="24" required /></label>
-            <label>City<input name="city" autocomplete="address-level2" maxlength="80" required /></label>
-          </div>
-          <p><label><input type="checkbox" name="guardian" required /> I am a parent or guardian requesting access.</label></p>
-          <p><label><input type="checkbox" name="updates" /> Send me Eduwave updates.</label></p>
-          <button class="button button-ink" type="submit">Unlock worksheets</button>
-        </form>
-        <p id="worksheet-status" role="status"></p>
-        <ul id="worksheet-extended"></ul>
-      </section>
     </main>
 
     <footer class="practice-footer">
-      <a class="practice-brand" href="#top" aria-label="Eduwave Practice home">
-        <span class="practice-brand-mark" aria-hidden="true">e</span><span><strong>eduwave</strong><small>practice lab</small></span>
+      <a class="practice-brand" href="#top" aria-label="Eduwave Academy home">
+        <span class="practice-brand-mark" aria-hidden="true">e</span><span><strong>eduwave</strong><small>academy</small></span>
       </a>
-      <p>Try something. Learn something. Come back whenever you like.</p>
+      <p><a href="mailto:studywitheduwaveacademy@gmail.com">Contact the academy</a></p>
       <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </footer>
   </body>

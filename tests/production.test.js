@@ -107,8 +107,23 @@ const { check } = require("../ops/smoke");
   assert.ok(script && stylesheet);
   assert.equal(Object.keys(manifest.files).filter(file => /\.pdf$/i.test(file)).length, 18);
   assert.ok(Object.keys(manifest.files).filter(file => /\.pdf$/i.test(file)).every(file => file.startsWith('samples/')));
+  const { publicSubjects } = require("../src/features/worksheets/catalog.cjs");
+  const packagedHome = fs.readFileSync("dist/index.html", "utf8");
+  for (const { grade, key, papers } of publicSubjects()) {
+    const gradeRoute = `sample-papers/class-${grade}/`;
+    const subjectRoute = `${gradeRoute}${key}/`;
+    assert.ok(manifest.files[gradeRoute + "index.html"]);
+    assert.ok(manifest.files[subjectRoute + "index.html"]);
+    assert.ok(packagedHome.includes(`href="/${gradeRoute}"`));
+    const hub = fs.readFileSync(`dist/${gradeRoute}index.html`, "utf8");
+    assert.ok(hub.includes(`href="/${subjectRoute}"`));
+    const leaf = fs.readFileSync(`dist/${subjectRoute}index.html`, "utf8");
+    const links = Array.from(leaf.matchAll(/href="\/(samples\/[^"]+\.pdf)"/g), match => match[1]);
+    assert.deepEqual(links, papers.map(({ file }) => file));
+    assert.doesNotMatch(leaf, /worksheet-service|script\.google\.com|<form\b/);
+  }
   assert.equal(fs.existsSync('dist/worksheet-service'), false);
-  for (const file of ["apps-script", "src", "tests", "README.md", "ui"])
+  for (const file of ["apps-script", "src", "tests", "README.md", "ui", "images"])
     assert.equal(fs.existsSync("dist/" + file), false);
   const bundledScript = fs.readFileSync(path.join("dist", script), "utf8");
   assert.equal(bundledScript, fs.readFileSync("script.js", "utf8"));

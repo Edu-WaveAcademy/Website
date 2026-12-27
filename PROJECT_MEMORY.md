@@ -104,3 +104,9 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - Worktree / branch / starting revision: D:\AI\Eduwave Website; codex/unified-portal-revamp; 0fc62e98f35d126142eae0d0b17d7f9e71fe6cd6.
 - Production readiness run 52101330464 passed all three jobs. An already-open browser then showed the new navigation but loaded the legacy script at the shared asset URL. Its line 650 error reached the old admin tabs handler and prevented the abacus from opening. User reported the new abacus opens in their browser.
 - Package CSS and JavaScript under content-versioned filenames and rewrite the released homepage references. Smoke now validates these references, their hashes, the homepage from the root URL, and the release revision. Local npm test and git diff --check passed on the scoped release. Next check is the hosted release gate and both activities in the returning browser.
+
+### 2026-12-28 - EDU-WEB-2026-02 - release authorization
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 4d29c5c8b482ee21146d3e04e0efd1eec54680b7.
+- User authorized committing, pushing and deploying the reviewed redesign, then testing public PDFs, Soroban and Number Flash at the production domain.
+- Scope includes class and subject routes linked from the reviewed package. Preserve the existing worksheet gate, legacy Apps Script WIP, unrelated skill installation files and separate workflow edits. Run the established Pages gates and verify the exact public revision and browser flows.

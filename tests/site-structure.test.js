@@ -13,7 +13,9 @@ const missingAnchors = [...new Set(anchors.filter((anchor) => !ids.includes(anch
 assert.deepEqual(duplicates, [], `duplicate IDs: ${duplicates.join(', ')}`);
 assert.deepEqual(missingAnchors, [], `missing anchors: ${missingAnchors.join(', ')}`);
 assert.equal([...css].reduce((balance, character) => balance + (character === '{') - (character === '}'), 0), 0, 'CSS braces must balance');
-assert.match(html, /Eduwave Practice \| Interactive Maths Worksheets/, 'public site must be the student practice experience');
+const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
+assert.match(title, /Eduwave Academy/);
+assert.match(title, /Sample Papers and Maths Practice/);
 assert.match(html, /data-launch-activity="abacus-represent"/, 'library must launch the digital Soroban');
 assert.match(html, /data-launch-activity="number-flash"/, 'library must launch number flash');
 assert.match(html, /soroban-legend/, 'Soroban worksheet must explain engaged and resting beads');

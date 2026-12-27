@@ -150,7 +150,8 @@ const { chromium } = require("playwright");
     });
 
     await page.goto(base);
-    assert.equal(await page.title(), "Eduwave Practice | Interactive Maths Worksheets");
+    assert.match(await page.title(), /Eduwave Academy/);
+    assert.match(await page.title(), /Sample Papers and Maths Practice/);
     assert.equal(await page.locator("[data-open-portal], #portal-dialog").count(), 0);
     assert.equal(await page.locator("[data-launch-activity]").count(), 2);
     for (const width of [320, 375, 768, 1440]) {

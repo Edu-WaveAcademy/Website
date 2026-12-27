@@ -15,7 +15,9 @@ const samplePath = (grade, key, number) => `samples/class-${grade}-${key}-paper-
 module.exports = function startWorksheetLibrary(document) {
   const classFilter = document.querySelector('#worksheet-class');
   if (!classFilter) return;
+  const filters = document.querySelector('#worksheet-filters');
   const subjectFilter = document.querySelector('#worksheet-subject');
+  const selection = document.querySelector('#worksheet-selection');
   const results = document.querySelector('#worksheet-results');
   const more = document.querySelector('#worksheet-more');
   const form = document.querySelector('#worksheet-access');
@@ -77,10 +79,11 @@ module.exports = function startWorksheetLibrary(document) {
       link.textContent = `Download Paper ${number} (PDF)`;
       return link;
     });
+    selection.textContent = name;
     results.replaceChildren(...links);
-    more.textContent = enabled ? `${extra} more resources for ${name} in the extended library.`
-      : `${extra} more ${name} resources are being prepared for the extended library.`;
-    if (second !== 2) more.append(' Papers 2 and 3 are unavailable for this course.');
+    more.textContent = `Two sample papers for Class ${grade} ${name}.`;
+    if (enabled) more.append(` ${extra} additional papers in the extended library.`);
+    if (second !== 2) more.append(' This subject uses Paper 4 as its second sample.');
     extended.replaceChildren();
     for (const entry of access?.items ?? []) {
       if (entry.grade !== grade || entry.subject !== key) continue;
@@ -110,9 +113,18 @@ module.exports = function startWorksheetLibrary(document) {
     }
   }
   for (const grade of new Set(groups.map(group => group[0]))) option(classFilter, grade, `Class ${grade}`);
+  const requestedClass = new URLSearchParams(document.location.search).get('class');
+  if (groups.some(([grade]) => grade === requestedClass)) classFilter.value = requestedClass;
   classFilter.addEventListener('change', subjects);
   subjectFilter.addEventListener('change', render);
   subjects();
+  filters.hidden = false;
+  selection.hidden = false;
 };
-module.exports.publicSamples = () => groups.flatMap(([grade, key, , second]) =>
-  [1, second].map(number => samplePath(grade, key, number)));
+module.exports.publicSubjects = () => groups.map(([grade, key, name, second]) => ({
+  grade, key, name,
+  papers: [1, second].map(number => ({ number, file: samplePath(grade, key, number) })),
+}));
+
+module.exports.publicSamples = () => module.exports.publicSubjects().flatMap(({ papers }) =>
+  papers.map(({ file }) => file));
