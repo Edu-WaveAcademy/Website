@@ -1,0 +1,38 @@
+{
+  "valid": [
+    {
+      "activityType": "abacus-represent",
+      "config": { "schemaVersion": 1, "rods": 5, "targetCount": 5, "showValue": false }
+    },
+    {
+      "activityType": "number-flash",
+      "config": { "schemaVersion": 1, "promptCount": 5, "digits": 1, "revealMs": 1200, "gapMs": 500, "mode": "visual", "allowNegative": false, "rule": "direct" }
+    }
+  ],
+  "invalid": [
+    {
+      "activityType": "abacus-represent",
+      "config": { "schemaVersion": 2, "rods": 5, "targetCount": 5, "showValue": false }
+    },
+    {
+      "activityType": "abacus-represent",
+      "config": { "schemaVersion": 1, "rods": 14, "targetCount": 5, "showValue": false }
+    },
+    {
+      "activityType": "abacus-represent",
+      "config": { "schemaVersion": 1, "rods": 5, "targetCount": 21, "showValue": false }
+    },
+    {
+      "activityType": "abacus-represent",
+      "config": { "schemaVersion": 1, "rods": 5, "targetCount": 5, "showValue": false, "ignored": true }
+    },
+    {
+      "activityType": "number-flash",
+      "config": { "schemaVersion": 1, "promptCount": 5, "digits": 1, "revealMs": 1200, "gapMs": 0, "mode": "visual", "allowNegative": false, "rule": "direct" }
+    },
+    {
+      "activityType": "number-flash",
+      "config": { "schemaVersion": 1, "promptCount": 5, "digits": 1, "revealMs": 1200, "gapMs": 500, "mode": "classroom-fast", "allowNegative": false, "rule": "direct" }
+    }
+  ]
+}

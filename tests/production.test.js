@@ -96,26 +96,18 @@ const { check } = require("../ops/smoke");
 
   execFileSync(process.execPath, ["ops/build.js"], {
     stdio: "pipe",
-    env: {
-      ...process.env,
-      API_URL: "https://script.google.com/macros/s/test-release/exec",
-    },
   });
   const manifest = JSON.parse(fs.readFileSync("dist/release.json", "utf8"));
   assert.equal(
     manifest.files[".nojekyll"],
     require("node:crypto").createHash("sha256").update("").digest("hex"),
   );
-  assert.ok(manifest.files["ui/components.js"]);
-  for (const file of ["apps-script", "tests", "README.md", "ui/showcase.html"])
+  assert.ok(manifest.files["script.js"]);
+  for (const file of ["apps-script", "src", "tests", "README.md", "ui"])
     assert.equal(fs.existsSync("dist/" + file), false);
-  assert.match(fs.readFileSync("dist/script.js", "utf8"), /test-release\/exec/);
-  assert.throws(() =>
-    execFileSync(process.execPath, ["ops/build.js"], {
-      stdio: "pipe",
-      env: { ...process.env, API_URL: "https://evil.invalid/'" },
-    }),
-  );
+  const bundledScript = fs.readFileSync("dist/script.js", "utf8");
+  assert.equal(bundledScript, fs.readFileSync("script.js", "utf8"));
+  assert.doesNotMatch(bundledScript, /script\.google\.com\/macros|parentDashboard|adminDashboard/);
 
   // Uptime must detect an HTTP-200 application failure and wrong deployed revision.
   let healthy = true,
@@ -184,9 +176,8 @@ const { check } = require("../ops/smoke");
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
-  execFileSync(process.execPath, ["ops/build.js"], { stdio: "pipe" });
   console.log(
-    "Production checks passed: timeout without retry, private telemetry, allowlisted build, configuration validation, semantic health and release mismatch.",
+    "Production checks passed: timeout without retry, private telemetry, allowlisted learning build, semantic health and release mismatch.",
   );
 })().catch((error) => {
   console.error(error);

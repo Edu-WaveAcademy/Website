@@ -138,81 +138,52 @@ const { chromium } = require("playwright");
           requestAnimationFrame(() => requestAnimationFrame(resolve)),
         ),
     );
+    fs.mkdirSync("test-results", { recursive: true });
     await page.screenshot({
-      path: "tests/ui-showcase-mobile.png",
+      path: "test-results/ui-showcase-mobile.png",
       fullPage: true,
     });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.screenshot({
-      path: "tests/ui-showcase-desktop.png",
+      path: "test-results/ui-showcase-desktop.png",
       fullPage: true,
     });
 
     await page.goto(base);
-    await page.locator("[data-open-portal]").first().click();
-    assert.equal(
-      await page.locator("#portal-dialog").evaluate((el) => el.open),
-      true,
-    );
-    await page
-      .getByRole("button", { name: "Create account", exact: true })
-      .first()
-      .click();
-    assert.equal(
-      await page
-        .locator('[data-parent-auth="signup"]')
-        .getAttribute("aria-pressed"),
-      "true",
-    );
-    await page.keyboard.press("Escape");
-    assert.equal(
-      await page.locator("#portal-dialog").evaluate((el) => el.open),
-      false,
-    );
-    assert.equal(
-      await page
-        .locator("[data-open-portal]")
-        .first()
-        .evaluate((el) => el === document.activeElement),
-      true,
-    );
+    assert.equal(await page.title(), "Eduwave Practice | Interactive Maths Worksheets");
+    assert.equal(await page.locator("[data-open-portal], #portal-dialog").count(), 0);
+    assert.equal(await page.locator("[data-launch-activity]").count(), 2);
     for (const width of [320, 375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      const labelClear = await page.evaluate(() => {
-        const label = document.querySelector(".program-highlight");
-        const badge = document.querySelector(".program-featured .program-age");
-        return (
-          label.getBoundingClientRect().bottom <=
-            badge.getBoundingClientRect().top &&
-          getComputedStyle(label).transform === "none"
-        );
-      });
-      assert.ok(labelClear, `featured label overlaps class badge at ${width}`);
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const overflow = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
         elements: [...document.querySelectorAll("body *")]
           .filter(
             (el) =>
-              el.getBoundingClientRect().right > innerWidth + 1 &&
-              el.getBoundingClientRect().width > 0,
+              (el.getBoundingClientRect().right > innerWidth + 1 &&
+                el.getBoundingClientRect().width > 0) ||
+              el.scrollWidth > el.clientWidth + 1,
           )
           .slice(0, 80)
           .map(
             (el) =>
-              `${el.parentElement.className} > ${el.tagName}.${el.className}`,
+              `${el.parentElement.className} > ${el.tagName}.${el.className} (${el.scrollWidth}/${el.clientWidth})`,
           ),
       }));
       assert.ok(
         overflow.width <= width,
-        `site overflow at ${width}: ${JSON.stringify(overflow)}`,
+        `practice site overflow at ${width}: ${JSON.stringify(overflow)}`,
       );
     }
     await page.setViewportSize({ width: 375, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: "tests/ui-site-mobile.png", fullPage: true });
+    fs.mkdirSync("test-results", { recursive: true });
+    await page.screenshot({ path: "test-results/ui-site-mobile.png", fullPage: true });
     assert.deepEqual(errors, []);
     console.log(
-      "UI browser checks passed: busy restoration, duplicate submit, escaped content, keyboard tabs, field validity, toast dismissal, dialog focus, reduced motion, and four responsive widths.",
+      "UI browser checks passed: showcase form safety, keyboard tabs, field validity, toast dismissal, reduced motion, standalone practice-site structure, and four responsive widths.",
     );
   } catch (error) {
     fs.mkdirSync("test-results", { recursive: true });

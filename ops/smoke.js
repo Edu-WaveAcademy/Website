@@ -11,8 +11,11 @@ async function check(siteUrl, apiUrl, expectedRevision) {
     assert.equal(response.status, 200, `${file}: HTTP ${response.status}`);
     return response;
   }
-  assert.match(await (await get("index.html")).text(), /<title>.*Eduwave/i);
-  assert.match(await (await get("script.js")).text(), /const CONFIG=/);
+  const html = await (await get("index.html")).text();
+  assert.match(html, /<title>.*Eduwave/i);
+  assert.match(html, /href="#abacus">Abacus<\/a>/);
+  assert.match(html, /href="#learning">Learning<\/a>/);
+  assert.match(await (await get("script.js")).text(), /createLearningSite/);
   assert.equal((await (await get("healthz")).text()).trim(), "ok");
   const release = await (await get("release.json")).json();
   if (expectedRevision)
@@ -22,8 +25,6 @@ async function check(siteUrl, apiUrl, expectedRevision) {
     "style.css",
     "script.js",
     "healthz",
-    "ui/components.css",
-    "ui/components.js",
   ]) {
     assert.ok(release.files?.[file], `Release manifest missing ${file}`);
   }

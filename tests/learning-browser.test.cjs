@@ -1,0 +1,153 @@
+// Local browser acceptance only; public practice must remain offline from Apps Script.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.UI_BROWSER_CHANNEL ? { channel: process.env.UI_BROWSER_CHANNEL } : {}),
+  });
+  let page;
+  try {
+    page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = [];
+    let backendRequests = 0;
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.route('https://script.google.com/**', (route) => {
+      backendRequests += 1;
+      return route.abort();
+    });
+    await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
+    await page.route('https://fonts.gstatic.com/**', (route) => route.abort());
+    await page.addInitScript(() => {
+      window.__learningStorageWrites = [];
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        window.__learningStorageWrites.push(String(key));
+        return original.call(this, key, value);
+      };
+    });
+    const base = process.env.UI_TEST_URL || 'http://localhost:4173';
+    await page.goto(base);
+    const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Abacus', 'Learning']);
+    assert.equal(await page.locator('#learning-lab').isVisible(), false);
+    await navigation.getByRole('link', { name: 'Abacus', exact: true }).click();
+    await page.waitForURL('**/#abacus');
+    await page.getByRole('region', { name: 'Abacus', exact: true }).getByRole('button', { name: 'Open the abacus' }).click();
+    await page.locator('#learning-lab').scrollIntoViewIfNeeded();
+
+    assert.equal(await page.locator('#soroban-board .soroban-rod').count(), 5);
+    assert.equal(await page.locator('#soroban-board .soroban-bead-earth').count(), 20);
+    assert.equal(await page.locator('#soroban-board .soroban-beam-bar').count(), 1);
+    assert.equal(await page.locator('#soroban-board .soroban-unit-dot').count(), 2);
+    assert.match(await page.locator('.soroban-legend').innerText(), /Engaged: counts toward your number/);
+    const firstEarthBead = page.locator('#soroban-board .soroban-bead-earth').first();
+    await firstEarthBead.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#soroban-board .soroban-bead-earth').first().getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#soroban-board .soroban-bead-earth').first().evaluate((bead) => bead.classList.contains('is-engaged')), true);
+    assert.notEqual(await page.locator('#soroban-board .soroban-bead-earth span').first().evaluate((bead) => getComputedStyle(bead, '::after').content), 'none');
+    assert.match(await page.locator('#soroban-board .soroban-bead-earth').first().evaluate((bead) => getComputedStyle(bead).outlineColor), /rgb\(183, 68, 47\)|rgba\(183, 68, 47/);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#soroban-board .soroban-bead-earth').first().getAttribute('aria-pressed'), 'false');
+
+    // Cascading real-Soroban test on the ones rod (custom target 37).
+    await page.locator('#abacus-custom-value').fill('37');
+    await page.getByRole('button', { name: 'Set target' }).click();
+    assert.equal(await page.locator('#abacus-target').textContent(), '37');
+    // Click 3rd bead on ones rod (rod 4, beadIndex 2): beads 0, 1, 2 move up together (+3).
+    await page.locator('[data-bead-focus="e-4-2"]').click();
+    assert.deepEqual(
+      await page.locator('[data-rod-index="4"][data-learning-action="earth"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-pressed'))),
+      ['true', 'true', 'true', 'false'],
+    );
+    // Value must stay hidden in feedback while Show current value is unchecked.
+    assert.doesNotMatch(await page.locator('#abacus-feedback').textContent(), /Current value:/);
+    // Click 2nd bead on ones rod (beadIndex 1): beads 1 and 2 drop together (-2).
+    await page.locator('[data-bead-focus="e-4-1"]').click();
+    assert.deepEqual(
+      await page.locator('[data-rod-index="4"][data-learning-action="earth"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-pressed'))),
+      ['true', 'false', 'false', 'false'],
+    );
+    // Reset and build 37 (tens: 3 earth beads; ones: heaven + 2 earth beads).
+    await page.locator('#abacus-reset').click();
+    await page.locator('[data-bead-focus="e-3-2"]').click();
+    await page.locator('[data-bead-focus="h-4"]').click();
+    await page.locator('[data-bead-focus="e-4-1"]').click();
+    await page.locator('#abacus-check').click();
+    assert.match(await page.locator('#abacus-feedback').textContent(), /Correct\. You represented 37/);
+    await page.locator('#abacus-show-value').check();
+    assert.equal(await page.locator('#abacus-current-value').isVisible(), true);
+    assert.equal(await page.locator('#abacus-current-value').textContent(), '37');
+
+    await page.locator('[data-activity-back]').click();
+    await navigation.getByRole('link', { name: 'Learning', exact: true }).click();
+    await page.waitForURL('**/#learning');
+    await page.getByRole('region', { name: 'Learning', exact: true }).getByRole('button', { name: 'Start a number drill' }).click();
+    await page.getByRole('tab', { name: 'Number flash' }).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#flash-panel').isVisible(), true);
+    await page.locator('#flash-prompt-count').selectOption('3');
+    await page.locator('#flash-mode').selectOption('visual');
+    await page.locator('#flash-reveal').evaluate((input) => {
+      input.value = '300';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await page.locator('#flash-start').click();
+    await page.locator('#flash-pause').click();
+    assert.equal(await page.locator('#flash-stage').textContent(), 'Paused');
+    await page.locator('#flash-resume').click();
+    await page.locator('#flash-answer-form').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('#flash-answer').fill('0');
+    await page.getByRole('button', { name: 'Check total' }).click();
+    assert.match(await page.locator('#flash-feedback').textContent(), /prompts|Try the same/);
+    assert.equal(await page.locator('#flash-answer-form').isVisible(), false);
+
+    await page.locator('#flash-start').click();
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    assert.match(await page.locator('#flash-feedback').textContent(), /tab is hidden/);
+    await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, value: false }));
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(
+      await page.locator('.soroban-bead span').first().evaluate((el) => getComputedStyle(el).transitionDuration),
+      '0s',
+    );
+    for (const width of [320, 375, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await navigation.getByRole('link', { name: 'Abacus', exact: true }).isVisible(), true);
+      assert.equal(await navigation.getByRole('link', { name: 'Learning', exact: true }).isVisible(), true);
+      const metrics = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        offenders: [...document.querySelectorAll('body *')]
+          .filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().right > window.innerWidth + 1)
+          .slice(0, 5)
+          .map((el) => `${el.tagName}.${el.className}#${el.id}:${Math.round(el.getBoundingClientRect().right)}`),
+      }));
+      assert.equal(
+        metrics.scrollWidth <= metrics.innerWidth,
+        true,
+        `learning page overflows at ${width}px (${metrics.scrollWidth} > ${metrics.innerWidth}; ${metrics.offenders.join(', ')})`,
+      );
+    }
+    assert.deepEqual(await page.evaluate(() => window.__learningStorageWrites), []);
+    assert.equal(backendRequests, 0);
+    assert.deepEqual(errors, []);
+    console.log('Learning browser passed: activity-library launch, Soroban keyboard/engaged-bead feedback, flash pause/review, hidden-tab pause, reduced motion, responsive layout, and no public-practice storage/backend writes.');
+  } catch (error) {
+    if (page) await page.screenshot({ path: 'test-results/learning-failure.png', fullPage: true }).catch(() => {});
+    throw error;
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

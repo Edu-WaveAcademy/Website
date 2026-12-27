@@ -3,1135 +3,247 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17352c" />
     <meta
       name="description"
-      content="Eduwave Academy offers thoughtful tuition, tailored practice, and a secure parent portal for assignments, updates, and fee status."
+      content="Practise maths with Eduwave. Build numbers on the interactive abacus and sharpen your mental maths with Number Flash."
     />
-    <meta name="theme-color" content="#17352c" />
-    <title>Eduwave Academy | Clear Teaching, Steady Progress</title>
+    <title>Eduwave Practice | Interactive Maths Worksheets</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="ui/components.css" />
+    <script src="script.js" defer></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="page-texture" aria-hidden="true"></div>
+  <body class="practice-site">
+    <a class="skip-link" href="#main-content">Skip to practice library</a>
+    <div class="practice-grain" aria-hidden="true"></div>
 
-    <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="Eduwave Academy home">
-        <span class="brand-mark" aria-hidden="true">e</span>
-        <span class="brand-copy"><b>eduwave</b><small>Academy</small></span>
+    <header class="practice-header" id="top">
+      <a class="practice-brand" href="#top" aria-label="Eduwave Practice home">
+        <span class="practice-brand-mark" aria-hidden="true">e</span>
+        <span><strong>eduwave</strong><small>practice lab</small></span>
       </a>
-
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label="Open navigation"
-      >
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#programs">Programs</a>
-        <a href="#approach">How it works</a>
-        <a href="#results">Results</a>
-        <a href="#parents">For parents</a>
-        <a href="#trial">Trial class</a>
+      <nav id="practice-nav" class="practice-nav" aria-label="Main navigation">
+        <a href="#abacus">Abacus</a>
+        <a href="#learning">Learning</a>
       </nav>
-
-      <div class="header-actions">
-        <button class="text-button" type="button" data-open-admin>
-          Academy login
-        </button>
-        <button
-          class="button button-ink button-compact"
-          type="button"
-          data-open-portal
-        >
-          Parent portal
-        </button>
-      </div>
     </header>
 
     <main id="main-content">
-      <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <div class="hero-kicker">
-            <span aria-hidden="true"></span> Tuition built around the child
-          </div>
-          <h1 id="hero-title">
-            A clearer path from <em>confusion</em> to confidence.
-          </h1>
-          <p class="hero-lede">
-            Personal teaching, purposeful practice, and one secure parent space
-            for assignments, class updates, progress, and fees.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-coral" href="#trial"
-              >Book a trial class <span aria-hidden="true">&rarr;</span></a
-            >
-            <button class="button button-paper" type="button" data-open-portal>
-              Open parent portal
-            </button>
-          </div>
-          <div class="hero-proof" aria-label="Eduwave highlights">
-            <div>
-              <strong>Personal attention</strong
-              ><span>Teaching matched to pace</span>
+      <section class="practice-hero" aria-labelledby="practice-title">
+        <div class="practice-hero-inner">
+          <div class="practice-hero-copy">
+            <p class="practice-kicker"><span></span> Maths you can move through</p>
+            <h1 id="practice-title">Worksheets that<br /><em>come alive.</em></h1>
+            <p class="practice-hero-lede">
+              Tap, try, listen, and work it out. Eduwave turns practice into
+              small interactive activities that respond as you learn.
+            </p>
+            <div class="practice-hero-actions">
+              <a class="practice-button practice-button-lime" href="#activity-library">Explore activities <span aria-hidden="true">&darr;</span></a>
+              <span class="practice-open-note"><i aria-hidden="true"></i> Open practice. No account needed.</span>
             </div>
-            <div>
-              <strong>4+ years</strong><span>Of curated practice material</span>
-            </div>
-            <div>
-              <strong>One parent view</strong
-              ><span>No scattered file links</span>
+            <div class="practice-proof" aria-label="Practice features">
+              <span>Try at your pace</span><i aria-hidden="true"></i>
+              <span>Instant feedback</span><i aria-hidden="true"></i>
+              <span>Nothing saved</span>
             </div>
           </div>
-        </div>
 
-        <div class="hero-visual reveal delay-1">
-          <div class="hero-photo-frame">
-            <img
-              src="images/gallery-3.jpeg"
-              alt="An Eduwave teacher guiding a young student through an exercise"
-              loading="eager"
-            />
-            <div class="photo-caption">
-              <span>01</span>
-              <p>Small steps.<br /><strong>Real understanding.</strong></p>
+          <div class="practice-hero-art" aria-hidden="true">
+            <div class="practice-orbit practice-orbit-one"></div>
+            <div class="practice-orbit practice-orbit-two"></div>
+            <div class="practice-note-card practice-note-top">
+              <span class="practice-note-label">TODAY'S PRACTICE</span>
+              <strong>Think it.<br />Try it.</strong>
+              <span class="practice-note-mark">01 / 02</span>
+            </div>
+            <div class="practice-number-tile practice-number-one">7</div>
+            <div class="practice-number-tile practice-number-two">+ 5</div>
+            <div class="practice-number-tile practice-number-three">?</div>
+            <div class="practice-mini-beads" aria-hidden="true">
+              <span></span><span></span><span class="is-on"></span><span></span>
+              <span></span><span class="is-on"></span><span></span><span></span>
+              <span class="is-on"></span><span></span><span></span><span></span>
+            </div>
+            <div class="practice-note-card practice-note-bottom">
+              <span class="practice-note-star" aria-hidden="true">*</span>
+              <span>Learning by doing</span>
             </div>
           </div>
-          <div class="hero-float hero-float-top">
-            <span class="float-icon" aria-hidden="true">A+</span>
-            <p>
-              <small>LEARNING STYLE</small><strong>Patient and personal</strong>
-            </p>
-          </div>
-          <div class="hero-float hero-float-bottom">
-            <span class="float-icon folder-icon" aria-hidden="true"></span>
-            <p>
-              <small>RESOURCE LIBRARY</small><strong>Assigned with care</strong>
-            </p>
-          </div>
-          <span class="hero-loop" aria-hidden="true"></span>
         </div>
+        <div class="practice-hero-index" aria-hidden="true"><span>01</span><i></i> THE PRACTICE ROOM</div>
       </section>
 
-      <section class="principles" aria-label="Eduwave values">
-        <div class="principles-track">
-          <span>Clarity first</span><i></i><span>Practice with purpose</span
-          ><i></i><span>Parents in the loop</span><i></i
-          ><span>Progress without pressure</span><i></i>
-          <span aria-hidden="true">Clarity first</span><i aria-hidden="true"></i
-          ><span aria-hidden="true">Practice with purpose</span
-          ><i aria-hidden="true"></i
-          ><span aria-hidden="true">Parents in the loop</span
-          ><i aria-hidden="true"></i
-          ><span aria-hidden="true">Progress without pressure</span
-          ><i aria-hidden="true"></i>
-        </div>
-      </section>
-
-      <section
-        id="programs"
-        class="section section-shell"
-        aria-labelledby="programs-title"
-      >
-        <div class="section-intro reveal">
-          <p class="eyebrow">Programs / 01</p>
-          <h2 id="programs-title">Support for every stage of school.</h2>
-          <p>
-            Each plan begins with what the student needs now, then builds steady
-            routines around schoolwork, revision, and confidence.
+      <section id="activity-library" class="activity-library" aria-labelledby="library-title">
+        <div class="practice-section-head">
+          <div>
+            <p class="practice-eyebrow">Choose your next move / 01</p>
+            <h2 id="library-title">Pick a worksheet.<br /><span>Make it yours.</span></h2>
+          </div>
+          <p class="practice-section-copy">
+            Build numbers on the abacus or practise mental addition with a quick number drill.
           </p>
         </div>
 
-        <div class="program-grid">
-          <article class="program-card reveal">
-            <div class="program-top">
-              <span>01</span><span class="program-age">Classes 2-5</span>
+        <div class="activity-grid">
+          <section id="abacus" class="activity-card activity-card-soroban" aria-labelledby="abacus-title">
+            <div class="activity-card-art activity-card-art-soroban" aria-hidden="true">
+              <span class="activity-art-label">MOVE THE BEADS</span>
+              <div class="activity-abacus-preview">
+                <span class="preview-rod"><i></i><b></b><b></b><b></b><b></b></span>
+                <span class="preview-rod"><i class="on"></i><b class="on"></b><b></b><b></b><b></b></span>
+                <span class="preview-rod"><i></i><b class="on"></b><b class="on"></b><b></b><b></b></span>
+                <span class="preview-rod"><i></i><b></b><b></b><b></b><b></b></span>
+              </div>
             </div>
-            <div class="program-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path d="M10 12h24a4 4 0 0 1 4 4v22H14a4 4 0 0 1-4-4V12Z" />
-                <path d="M14 8h24v30M18 18h12M18 24h14M18 30h8" />
-              </svg>
+            <div class="activity-card-body">
+              <h3 id="abacus-title">Abacus</h3>
+              <p>Slide beads on a digital Soroban to build a target number or try a number of your own.</p>
+              <button class="activity-launch" type="button" data-launch-activity="abacus-represent">
+                Open the abacus <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>Foundation</h3>
-            <p>
-              Clear explanations, stronger basics, and study habits that make
-              everyday schoolwork feel manageable.
-            </p>
-            <ul>
-              <li>Core subjects</li>
-              <li>Homework support</li>
-              <li>Confidence building</li>
-            </ul>
-            <a href="#trial" class="card-link"
-              >Find the right start <span aria-hidden="true">&rarr;</span></a
-            >
-          </article>
+          </section>
 
-          <article class="program-card program-featured reveal delay-1">
-            <span class="program-highlight">Most requested</span>
-            <div class="program-top">
-              <span>02</span><span class="program-age">Classes 6-10</span>
+          <section id="learning" class="activity-card activity-card-flash" aria-labelledby="learning-title">
+            <div class="activity-card-art activity-card-art-flash" aria-hidden="true">
+              <span class="activity-art-label">SEE IT. ADD IT.</span>
+              <div class="flash-preview-card"><span>NUMBER FLASH</span><strong>8</strong><small>keep the total</small></div>
+              <span class="flash-preview-plus">+</span>
+              <span class="flash-preview-number">4</span>
             </div>
-            <div class="program-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path d="m10 34 9-11 7 6 12-16" />
-                <path d="M30 13h8v8" />
-                <path d="M8 40h32" />
-              </svg>
+            <div class="activity-card-body">
+              <h3 id="learning-title">Learning</h3>
+              <p>Practise mental addition with Number Flash. Watch or listen to the numbers and keep a running total.</p>
+              <button class="activity-launch" type="button" data-launch-activity="number-flash">
+                Start a number drill <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>Academic growth</h3>
-            <p>
-              Regular teaching and targeted worksheets that turn difficult
-              topics into a practical weekly plan.
-            </p>
-            <ul>
-              <li>Concept clarity</li>
-              <li>Practice plans</li>
-              <li>Parent updates</li>
-            </ul>
-            <a href="#trial" class="card-link"
-              >Build a learning plan <span aria-hidden="true">&rarr;</span></a
-            >
-          </article>
-
-          <article class="program-card reveal delay-2">
-            <div class="program-top">
-              <span>03</span><span class="program-age">Classes 11-12</span>
-            </div>
-            <div class="program-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48">
-                <path d="M14 7h16l7 7v27H14z" />
-                <path d="M30 7v8h7M20 23h11M20 29h11M20 35h7" />
-              </svg>
-            </div>
-            <h3>Exam support</h3>
-            <p>
-              Focused revision, problem solving, and progress notes when the
-              syllabus and stakes become more demanding.
-            </p>
-            <ul>
-              <li>Topic revision</li>
-              <li>Exam practice</li>
-              <li>Progress tracking</li>
-            </ul>
-            <a href="#trial" class="card-link"
-              >Plan exam support <span aria-hidden="true">&rarr;</span></a
-            >
-          </article>
+          </section>
         </div>
       </section>
 
-      <section
-        id="approach"
-        class="section approach"
-        aria-labelledby="approach-title"
-      >
-        <div class="section-shell approach-grid">
-          <div class="approach-media reveal">
-            <div class="approach-photo">
-              <img
-                src="images/gallery-4.jpeg"
-                alt="Students practising mathematics with abacuses at Eduwave"
-                loading="lazy"
-              />
-            </div>
-            <div class="approach-note">
-              <strong>Practice should feel possible.</strong
-              ><span>Not overwhelming.</span>
-            </div>
-            <div class="approach-stamp" aria-hidden="true">
-              <span>Learn</span><i></i><span>Practise</span><i></i
-              ><span>Grow</span>
-            </div>
-          </div>
-
-          <div class="approach-copy reveal delay-1">
-            <p class="eyebrow">The Eduwave rhythm / 02</p>
-            <h2 id="approach-title">
-              Simple enough for a child. Clear enough for a parent.
-            </h2>
-            <ol class="steps-list">
-              <li>
-                <span>01</span>
-                <div>
-                  <h3>Start with a conversation</h3>
-                  <p>
-                    Share the class, subject, current challenge, and the best
-                    time for a trial.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <h3>Learn with a focused plan</h3>
-                  <p>
-                    Lessons and worksheets are selected for what needs attention
-                    now.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <h3>See what is moving</h3>
-                  <p>
-                    Parents view assigned materials, notices, attendance,
-                    progress, and fees in one place.
-                  </p>
-                </div>
-              </li>
-            </ol>
-            <a class="button button-ink" href="#trial"
-              >Start with a trial <span aria-hidden="true">&rarr;</span></a
-            >
-          </div>
+      <section id="how-it-works" class="practice-how" aria-labelledby="how-title">
+        <div class="practice-how-heading">
+          <p class="practice-eyebrow">No pressure, just practice / 02</p>
+          <h2 id="how-title">A little more like<br /><em>being in class.</em></h2>
+        </div>
+        <div class="practice-how-steps">
+          <article><span>01</span><h3>Choose an activity</h3><p>Pick the kind of practice you want to try.</p></article>
+          <article><span>02</span><h3>Work it out</h3><p>Move beads or keep up with the number prompts.</p></article>
+          <article><span>03</span><h3>Check and repeat</h3><p>Get an answer right away. Start another round whenever you like.</p></article>
         </div>
       </section>
 
-      <section
-        id="parents"
-        class="section parent-section"
-        aria-labelledby="parent-portal-title"
-      >
-        <div class="section-shell parent-layout">
-          <div class="parent-copy reveal">
-            <p class="eyebrow eyebrow-light">Parent portal / 03</p>
-            <h2 id="parent-portal-title">
-              Everything important. Nothing scattered.
-            </h2>
-            <p>
-              Your approved email opens a private dashboard for your own child.
-              Academy records and file storage stay private.
-            </p>
-            <ul class="portal-benefits">
-              <li>
-                <span aria-hidden="true">01</span> Assigned worksheets and
-                secure previews
-              </li>
-              <li>
-                <span aria-hidden="true">02</span> Exam, assignment, and class
-                notifications
-              </li>
-              <li>
-                <span aria-hidden="true">03</span> Fee status and payment
-                reference submission
-              </li>
-            </ul>
-            <button class="button button-lime" type="button" data-open-portal>
-              Open the parent portal <span aria-hidden="true">&rarr;</span>
-            </button>
+      <section id="learning-lab" class="learning-workspace" aria-labelledby="workspace-title" hidden>
+        <div class="learning-workspace-inner">
+          <button class="workspace-back" type="button" data-activity-back><span aria-hidden="true">&larr;</span> Back to worksheets</button>
+          <div class="workspace-heading">
+            <div><p class="practice-eyebrow">Your practice page / 03</p><h2 id="workspace-title">Let's try it.</h2></div>
+            <p>Use the controls at your pace. Your open practice is not saved.</p>
           </div>
+          <div class="learning-lab-card">
+            <div class="learning-tabs" role="tablist" aria-label="Choose a practice activity">
+              <button id="learning-tab-soroban" type="button" role="tab" aria-controls="soroban-panel" aria-selected="true" tabindex="0" data-learning-tab="abacus-represent">Digital Soroban</button>
+              <button id="learning-tab-flash" type="button" role="tab" aria-controls="flash-panel" aria-selected="false" tabindex="-1" data-learning-tab="number-flash">Number flash</button>
+            </div>
 
-          <div class="portal-mockup reveal delay-1" aria-hidden="true">
-            <div class="mockup-topbar">
-              <span></span><span></span><span></span
-              ><small>EDUWAVE / PARENT SPACE</small>
-            </div>
-            <div class="mockup-body">
-              <div class="mockup-greeting">
-                <small>GOOD EVENING, PRIYA</small
-                ><strong>Aarav's learning space</strong><span>Class 8</span>
-              </div>
-              <div class="mockup-alert">
-                <i>3</i>
-                <p>
-                  <strong>You have new updates</strong
-                  ><small>Assignment, exam notice, and fee status</small>
-                </p>
-              </div>
-              <div class="mockup-grid">
+            <section id="soroban-panel" class="learning-panel" role="tabpanel" aria-labelledby="learning-tab-soroban" tabindex="0">
+              <div class="learning-panel-heading">
                 <div>
-                  <span class="mockup-icon file"></span
-                  ><small>ASSIGNMENTS</small><strong>2 ready</strong>
+                  <p class="practice-eyebrow">Move each bead to the beam</p>
+                  <h3>Make the target number</h3>
+                  <p>Tap any bead just like a real Soroban: lower beads slide together toward or away from the beam (1 each), and the top bead is 5.</p>
                 </div>
-                <div>
-                  <span class="mockup-icon bell"></span><small>ATTENDANCE</small
-                  ><strong>Up to date</strong>
-                </div>
-                <div>
-                  <span class="mockup-icon progress"></span
-                  ><small>PROGRESS</small><strong>New note</strong>
-                </div>
-                <div>
-                  <span class="mockup-icon wallet"></span
-                  ><small>FEE STATUS</small><strong>Due 10 Jul</strong>
+                <div class="learning-target" aria-live="polite">
+                  <span id="abacus-target-count">Target</span><output id="abacus-target">0</output>
                 </div>
               </div>
-            </div>
+              <div class="soroban-toolbar">
+                <label class="soroban-field" for="abacus-digits">
+                  <span>Target range</span>
+                  <select id="abacus-digits">
+                    <option value="1">1 digit (1–9)</option>
+                    <option value="2" selected>2 digits (10–99)</option>
+                    <option value="3">3 digits (100–999)</option>
+                    <option value="5">Up to 5 rods</option>
+                  </select>
+                </label>
+                <form id="abacus-custom-form" class="soroban-custom-form">
+                  <label class="soroban-field" for="abacus-custom-value">
+                    <span>Try any number</span>
+                    <input id="abacus-custom-value" type="number" min="0" max="99999" step="1" inputmode="numeric" placeholder="e.g. 23 or 37" />
+                  </label>
+                  <button class="button button-paper" type="submit">Set target</button>
+                </form>
+              </div>
+              <div class="soroban-legend" role="group" aria-label="Bead key">
+                <span class="soroban-legend-item"><i class="soroban-legend-bead is-engaged" aria-hidden="true"></i> Engaged: counts toward your number</span>
+                <span class="soroban-legend-item"><i class="soroban-legend-bead" aria-hidden="true"></i> Resting: does not count</span>
+              </div>
+              <p id="soroban-state-note" class="soroban-state-note">Honey-maple beads with a check touch the beam and count. Dark-walnut beads rest away from the beam. The coral outline only shows keyboard focus.</p>
+              <div class="learning-value-readout" hidden><span>Current value</span><output id="abacus-current-value">Hidden</output></div>
+              <div id="soroban-board" class="soroban-board" role="group" aria-label="Five-rod digital Soroban" aria-describedby="soroban-state-note"></div>
+              <div class="learning-actions">
+                <button id="abacus-check" class="button button-ink" type="button">Check number</button>
+                <button id="abacus-reset" class="button button-outline" type="button">Reset beads</button>
+                <button id="abacus-new-challenge" class="button button-outline" type="button">Next target</button>
+                <label class="learning-toggle"><input id="abacus-show-value" type="checkbox" /> Show current value</label>
+              </div>
+              <p id="abacus-feedback" class="learning-feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section id="flash-panel" class="learning-panel" role="tabpanel" aria-labelledby="learning-tab-flash" tabindex="0" hidden>
+              <div class="learning-panel-heading">
+                <div><p class="practice-eyebrow">Watch or listen</p><h3>Keep the running total</h3><p>Each number clears before the next one. Switch to visual prompts whenever you need.</p></div>
+              </div>
+              <div class="flash-settings">
+                <label>How many prompts?
+                  <select id="flash-prompt-count"><option value="3">3 prompts</option><option value="5" selected>5 prompts</option><option value="8">8 prompts</option><option value="10">10 prompts</option></select>
+                </label>
+                <label>Digits per number
+                  <select id="flash-digits"><option value="1">1 digit</option><option value="2">2 digits</option><option value="3">3 digits</option></select>
+                </label>
+                <label>Prompt style
+                  <select id="flash-mode"><option value="visual">Visual</option><option value="audio">Spoken</option><option value="both">Visual + spoken</option></select>
+                </label>
+                <label>Time to see each number
+                  <input id="flash-reveal" type="range" min="300" max="5000" step="100" value="1200" />
+                  <span class="flash-range-value">Adjustable from quick to relaxed</span>
+                </label>
+              </div>
+              <div id="flash-stage" class="flash-stage" role="status" aria-live="polite" aria-atomic="true">Choose settings and start when ready.</div>
+              <div class="learning-actions flash-actions">
+                <button id="flash-start" class="button button-ink" type="button">Start practice</button>
+                <button id="flash-pause" class="button button-outline" type="button" hidden>Pause</button>
+                <button id="flash-resume" class="button button-ink" type="button" hidden>Resume</button>
+                <button id="flash-replay" class="button button-outline" type="button" hidden>Replay prompts</button>
+                <button id="flash-slower" class="button button-outline" type="button" hidden>Slow down</button>
+                <button id="flash-visual" class="button button-outline" type="button" hidden>Use visual prompts</button>
+              </div>
+              <form id="flash-answer-form" class="flash-answer-form" hidden>
+                <label for="flash-answer">Your total</label><input id="flash-answer" name="answer" type="number" step="1" required inputmode="numeric" />
+                <button class="button button-coral" type="submit">Check total</button>
+              </form>
+              <p id="flash-feedback" class="learning-feedback" role="status" aria-live="polite"></p>
+            </section>
+            <p class="learning-privacy">Open practice is temporary. No account, score history, or academy record is created.</p>
           </div>
-        </div>
-      </section>
-
-      <section
-        id="results"
-        class="section section-shell results-section"
-        aria-labelledby="results-title"
-      >
-        <div class="section-intro reveal">
-          <p class="eyebrow">Inside Eduwave / 04</p>
-          <h2 id="results-title">
-            Years of teaching, practice, and proud moments.
-          </h2>
-          <p>
-            The portal is new. The care, classroom routines, and growing archive
-            behind it have been built over years.
-          </p>
-        </div>
-
-        <div class="results-gallery">
-          <figure class="result-photo result-photo-large reveal">
-            <img
-              src="images/gallery-1.jpeg"
-              alt="Students attending an Eduwave class"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>In the classroom</span
-              ><strong>Questions are welcome here.</strong>
-            </figcaption>
-          </figure>
-          <figure class="result-photo reveal delay-1">
-            <img
-              src="images/gallery-2.jpeg"
-              alt="Eduwave students displaying their creative projects"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Beyond worksheets</span
-              ><strong>Learning can be joyful.</strong>
-            </figcaption>
-          </figure>
-          <figure class="result-photo result-photo-wide reveal delay-2">
-            <img
-              src="images/gallery-5.jpeg"
-              alt="Eduwave students celebrating an academic milestone"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Student milestones</span
-              ><strong>Progress worth celebrating.</strong>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section
-        id="trial"
-        class="section trial-section"
-        aria-labelledby="trial-title"
-      >
-        <div class="section-shell trial-layout">
-          <div class="trial-copy reveal">
-            <p class="eyebrow">Trial class / 05</p>
-            <h2 id="trial-title">Let us find the right starting point.</h2>
-            <p>
-              A short first conversation helps the academy understand the child,
-              the subject, and the support that would be most useful.
-            </p>
-            <div class="trial-points">
-              <div>
-                <span>01</span>
-                <p>
-                  <strong>Tell us what feels difficult</strong
-                  ><small>A topic, exam, routine, or confidence gap.</small>
-                </p>
-              </div>
-              <div>
-                <span>02</span>
-                <p>
-                  <strong>We confirm a suitable slot</strong
-                  ><small>The academy contacts you directly.</small>
-                </p>
-              </div>
-              <div>
-                <span>03</span>
-                <p>
-                  <strong>No online payment required</strong
-                  ><small>The trial flow stays simple during this phase.</small>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <form
-            id="trial-form"
-            class="surface-form trial-form reveal delay-1"
-            novalidate
-          >
-            <div class="form-heading">
-              <span class="form-number">01</span>
-              <div>
-                <p class="eyebrow">Trial request</p>
-                <h3>Tell us about the learner.</h3>
-              </div>
-            </div>
-            <div class="form-grid">
-              <label class="field"
-                ><span>Child's name</span
-                ><input
-                  required
-                  name="childName"
-                  autocomplete="name"
-                  placeholder="e.g. Aarav Sharma"
-              /></label>
-              <label class="field"
-                ><span>Class</span
-                ><select required name="classLevel">
-                  <option value="">Select class</option>
-                  <option>Class 2-5</option>
-                  <option>Class 6-8</option>
-                  <option>Class 9-10</option>
-                  <option>Class 11-12</option>
-                </select></label
-              >
-              <label class="field"
-                ><span>Parent's name</span
-                ><input
-                  required
-                  name="parentName"
-                  autocomplete="name"
-                  placeholder="Your name"
-              /></label>
-              <label class="field"
-                ><span>Phone</span
-                ><input
-                  required
-                  name="phone"
-                  autocomplete="tel"
-                  inputmode="tel"
-                  pattern="[0-9 +()-]{8,15}"
-                  placeholder="10 digit mobile number"
-              /></label>
-              <label class="field field-wide"
-                ><span>Email</span
-                ><input
-                  required
-                  name="email"
-                  autocomplete="email"
-                  type="email"
-                  placeholder="parent@example.com"
-              /></label>
-              <label class="field"
-                ><span>Subject need</span
-                ><input
-                  required
-                  name="subjects"
-                  placeholder="e.g. Maths, Science"
-              /></label>
-              <label class="field"
-                ><span>Preferred time</span
-                ><input
-                  required
-                  name="preferredSlot"
-                  placeholder="e.g. Weekday evenings"
-              /></label>
-              <label class="field field-wide"
-                ><span>Anything we should know?</span
-                ><textarea
-                  name="notes"
-                  rows="3"
-                  placeholder="Learning goal, exam, or topic that needs help"
-                ></textarea>
-              </label>
-            </div>
-            <button class="button button-ink form-submit" type="submit">
-              Request a trial <span aria-hidden="true">&rarr;</span>
-            </button>
-            <p
-              id="trial-status"
-              class="form-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </form>
-        </div>
-      </section>
-
-      <section
-        class="section section-shell faq-section"
-        aria-labelledby="faq-title"
-      >
-        <div class="faq-intro reveal">
-          <p class="eyebrow">Good to know / 06</p>
-          <h2 id="faq-title">Before you begin.</h2>
-          <p>Simple answers for parents using the trial-phase portal.</p>
-        </div>
-        <div class="faq-list reveal delay-1">
-          <details>
-            <summary>
-              Will I need access to Google Drive or Sheets?<span
-                aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              No. You sign in with a one-time code sent to your approved email,
-              and the portal shows only the resources assigned to your child.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Can one parent view more than one child?<span aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              Yes. Children linked to the same approved parent account appear as
-              separate tabs inside the parent dashboard.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Can I pay through the website?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              During the free trial phase, the portal shows UPI instructions and
-              lets you submit the payment reference for academy verification.
-            </p>
-          </details>
-          <details>
-            <summary>
-              How will reminders work?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Pending assignments, exams, and fee updates appear after login.
-              The academy can also send a prepared WhatsApp reminder using the
-              admin dashboard.
-            </p>
-          </details>
         </div>
       </section>
     </main>
 
-    <footer id="contact" class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <a class="brand brand-inverse" href="#top"
-              ><span class="brand-mark" aria-hidden="true">e</span
-              ><span class="brand-copy"
-                ><b>eduwave</b><small>Academy</small></span
-              ></a
-            >
-            <h2>Clear teaching.<br /><em>Steady growth.</em></h2>
-          </div>
-          <div class="footer-column">
-            <p class="footer-label">EXPLORE</p>
-            <a href="#programs">Programs</a><a href="#approach">How it works</a
-            ><a href="#results">Results</a><a href="#trial">Trial class</a>
-          </div>
-          <div class="footer-column">
-            <p class="footer-label">ACCESS</p>
-            <button class="footer-button" type="button" data-open-portal>
-              Parent portal</button
-            ><button class="footer-button" type="button" data-open-admin>
-              Academy login
-            </button>
-          </div>
-          <div class="footer-column footer-contact">
-            <p class="footer-label">START A CONVERSATION</p>
-            <a href="mailto:studywitheduwaveacademy@gmail.com"
-              >studywitheduwaveacademy@gmail.com</a
-            ><a class="button button-lime button-compact" href="#trial"
-              >Book a trial</a
-            >
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <small>&copy; <span id="year"></span> Eduwave Academy</small
-          ><small>Built for a thoughtful trial phase.</small>
-        </div>
-      </div>
+    <footer class="practice-footer">
+      <a class="practice-brand" href="#top" aria-label="Eduwave Practice home">
+        <span class="practice-brand-mark" aria-hidden="true">e</span><span><strong>eduwave</strong><small>practice lab</small></span>
+      </a>
+      <p>Try something. Learn something. Come back whenever you like.</p>
+      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </footer>
-
-    <dialog
-      id="portal-dialog"
-      class="app-dialog portal-dialog"
-      aria-labelledby="portal-dialog-title"
-    >
-      <div class="dialog-shell">
-        <button
-          class="dialog-close"
-          type="button"
-          data-close-dialog
-          aria-label="Close parent portal"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-
-        <section id="portal-auth" class="auth-view">
-          <aside class="auth-story auth-story-parent">
-            <a class="brand brand-inverse" href="#top" tabindex="-1"
-              ><span class="brand-mark" aria-hidden="true">e</span
-              ><span class="brand-copy"
-                ><b>eduwave</b><small>Parent space</small></span
-              ></a
-            >
-            <div class="auth-story-copy">
-              <p class="eyebrow eyebrow-light">Private by design</p>
-              <h2>One calm view of your child's learning.</h2>
-              <p>
-                No shared file folders. No searching old messages. Only the
-                updates and resources assigned to your family.
-              </p>
-            </div>
-            <div class="auth-story-list">
-              <span>Assignments and materials</span
-              ><span>Attendance and progress</span
-              ><span>Fee status and notices</span>
-            </div>
-          </aside>
-
-          <div class="auth-panel">
-            <div class="auth-panel-inner">
-              <span class="auth-role">PARENT ACCESS</span>
-              <h2 id="portal-dialog-title">Welcome to your parent space.</h2>
-              <p>
-                Use your approved email and registered mobile number. We will
-                send a one-time code; there is no password to remember.
-              </p>
-              <div
-                class="auth-switch"
-                role="group"
-                aria-label="Parent account options"
-              >
-                <button
-                  type="button"
-                  class="active"
-                  aria-pressed="true"
-                  data-parent-auth="login"
-                >
-                  Sign in
-                </button>
-                <button
-                  type="button"
-                  aria-pressed="false"
-                  data-parent-auth="signup"
-                >
-                  Create account
-                </button>
-              </div>
-              <form id="parent-login-form" class="auth-form">
-                <label class="field"
-                  ><span>Approved email</span
-                  ><input
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    required
-                    placeholder="parent@example.com"
-                /></label>
-                <label class="field"
-                  ><span>Registered mobile number</span
-                  ><input
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    inputmode="numeric"
-                    pattern="[6-9][0-9]{9}"
-                    minlength="10"
-                    maxlength="10"
-                    required
-                    placeholder="10-digit mobile number"
-                /></label>
-                <button class="button button-ink button-full" type="submit">
-                  Email me a secure code <span aria-hidden="true">&rarr;</span>
-                </button>
-              </form>
-              <form id="parent-signup-form" class="auth-form hidden">
-                <label class="form-honeypot" aria-hidden="true"
-                  >Website<input
-                    name="website"
-                    tabindex="-1"
-                    autocomplete="off"
-                /></label>
-                <label class="field"
-                  ><span>Parent name</span
-                  ><input
-                    name="name"
-                    autocomplete="name"
-                    required
-                    placeholder="Your full name"
-                /></label>
-                <label class="field"
-                  ><span>Email</span
-                  ><input
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    required
-                    placeholder="parent@example.com"
-                /></label>
-                <label class="field"
-                  ><span>WhatsApp mobile number</span
-                  ><input
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    inputmode="numeric"
-                    pattern="[6-9][0-9]{9}"
-                    minlength="10"
-                    maxlength="10"
-                    required
-                    placeholder="10-digit mobile number"
-                /></label>
-                <button class="button button-ink button-full" type="submit">
-                  Request parent access <span aria-hidden="true">&rarr;</span>
-                </button>
-              </form>
-              <form
-                id="parent-code-form"
-                class="auth-form auth-code-form hidden"
-              >
-                <div class="code-sent">
-                  <span aria-hidden="true">&#10003;</span>
-                  <p>Code sent to <strong id="parent-code-email"></strong></p>
-                </div>
-                <label class="field"
-                  ><span>Six-digit code</span
-                  ><input
-                    class="otp-input"
-                    name="code"
-                    inputmode="numeric"
-                    autocomplete="one-time-code"
-                    pattern="[0-9]{6}"
-                    maxlength="6"
-                    required
-                    placeholder="000000"
-                /></label>
-                <button class="button button-ink button-full" type="submit">
-                  Verify and continue
-                </button>
-                <button
-                  class="auth-link"
-                  type="button"
-                  data-reset-auth="parent"
-                >
-                  Use a different email
-                </button>
-              </form>
-              <p
-                id="portal-auth-status"
-                class="form-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-              <p class="auth-footnote">
-                <span aria-hidden="true"></span> New accounts require academy
-                approval before login. Eduwave never shares private file links.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="parent-app" class="app-view hidden">
-          <header class="app-header">
-            <div class="app-brand-title">
-              <span class="mini-brand" aria-hidden="true">e</span>
-              <div>
-                <p class="eyebrow">Parent space</p>
-                <h2 id="parent-greeting">Welcome</h2>
-              </div>
-            </div>
-            <div class="app-header-actions">
-              <button
-                class="icon-button"
-                type="button"
-                id="notification-button"
-                aria-label="Open updates"
-                aria-controls="notification-panel"
-                aria-expanded="false"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M14 21h-4"
-                  /></svg
-                ><b id="notification-count" class="notification-badge">0</b>
-              </button>
-              <button class="text-button" type="button" id="parent-logout">
-                Log out
-              </button>
-            </div>
-          </header>
-          <div
-            id="notification-panel"
-            class="notification-panel hidden"
-            role="status"
-            aria-live="polite"
-          ></div>
-          <div class="app-tabbar">
-            <div
-              id="child-tabs"
-              class="child-tabs"
-              role="tablist"
-              aria-label="Children"
-            ></div>
-          </div>
-          <section id="parent-dashboard" class="parent-dashboard"></section>
-        </section>
-      </div>
-    </dialog>
-
-    <dialog
-      id="admin-dialog"
-      class="app-dialog admin-dialog"
-      aria-labelledby="admin-dialog-title"
-    >
-      <div class="dialog-shell">
-        <button
-          class="dialog-close"
-          type="button"
-          data-close-dialog
-          aria-label="Close academy administration"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-
-        <section id="admin-auth" class="auth-view">
-          <aside class="auth-story auth-story-admin">
-            <a class="brand brand-inverse" href="#top" tabindex="-1"
-              ><span class="brand-mark" aria-hidden="true">e</span
-              ><span class="brand-copy"
-                ><b>eduwave</b><small>Academy desk</small></span
-              ></a
-            >
-            <div class="auth-story-copy">
-              <p class="eyebrow eyebrow-light">Academy administration</p>
-              <h2>The calm control room.</h2>
-              <p>
-                Families, learning updates, uploaded material, fees, reminders,
-                and trial requests in one teacher-friendly workspace.
-              </p>
-            </div>
-            <div class="auth-story-list">
-              <span>Manage families</span><span>Assign learning material</span
-              ><span>Track fees and reminders</span>
-            </div>
-          </aside>
-
-          <div class="auth-panel">
-            <div class="auth-panel-inner">
-              <span class="auth-role">ACADEMY ACCESS</span>
-              <h2 id="admin-dialog-title">Welcome back to Eduwave.</h2>
-              <p>
-                Enter an approved academy account. A one-time code will be sent
-                to its inbox.
-              </p>
-              <form id="admin-login-form" class="auth-form">
-                <label class="field"
-                  ><span>Academy account</span
-                  ><input
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    required
-                    placeholder="Enter approved email"
-                /></label>
-                <button class="button button-ink button-full" type="submit">
-                  Email academy login code
-                  <span aria-hidden="true">&rarr;</span>
-                </button>
-              </form>
-              <form
-                id="admin-code-form"
-                class="auth-form auth-code-form hidden"
-              >
-                <div class="code-sent">
-                  <span aria-hidden="true">&#10003;</span>
-                  <p>Code sent to <strong id="admin-code-email"></strong></p>
-                </div>
-                <label class="field"
-                  ><span>Six-digit code</span
-                  ><input
-                    class="otp-input"
-                    name="code"
-                    inputmode="numeric"
-                    autocomplete="one-time-code"
-                    pattern="[0-9]{6}"
-                    maxlength="6"
-                    required
-                    placeholder="000000"
-                /></label>
-                <button class="button button-ink button-full" type="submit">
-                  Open academy dashboard
-                </button>
-                <button class="auth-link" type="button" data-reset-auth="admin">
-                  Request a new code
-                </button>
-              </form>
-              <p
-                id="admin-auth-status"
-                class="form-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-              <p class="auth-footnote">
-                <span aria-hidden="true"></span> Only allowlisted academy and
-                developer accounts can continue. Sessions expire after
-                inactivity.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="admin-app" class="app-view admin-app hidden">
-          <header class="app-header admin-app-header">
-            <div class="app-brand-title">
-              <span class="mini-brand" aria-hidden="true">e</span>
-              <div>
-                <p class="eyebrow">Eduwave administration</p>
-                <h2>Academy overview</h2>
-              </div>
-            </div>
-            <div class="app-header-actions">
-              <span class="admin-live"><i></i> Live workspace</span
-              ><button class="text-button" type="button" id="admin-logout">
-                Log out
-              </button>
-            </div>
-          </header>
-          <div id="admin-metrics" class="metric-grid"></div>
-          <nav
-            id="admin-tabs"
-            class="admin-tabs"
-            aria-label="Admin areas"
-            role="tablist"
-          >
-            <button
-              role="tab"
-              aria-selected="true"
-              data-admin-tab="families"
-              class="active"
-            >
-              Families
-            </button>
-            <button role="tab" aria-selected="false" data-admin-tab="learning">
-              Learning
-            </button>
-            <button
-              role="tab"
-              aria-selected="false"
-              data-admin-tab="submissions"
-            >
-              Submissions
-            </button>
-            <button role="tab" aria-selected="false" data-admin-tab="library">
-              Library
-            </button>
-            <button role="tab" aria-selected="false" data-admin-tab="finance">
-              Fees & reminders
-            </button>
-            <button role="tab" aria-selected="false" data-admin-tab="trials">
-              Trials
-            </button>
-          </nav>
-          <div id="admin-content" class="admin-content"></div>
-        </section>
-      </div>
-    </dialog>
-
-    <dialog
-      id="viewer-dialog"
-      class="viewer-dialog"
-      aria-label="Secure resource preview"
-    >
-      <div class="viewer-shell">
-        <header class="viewer-header">
-          <div>
-            <span class="viewer-lock" aria-hidden="true"></span>
-            <p>Secure Eduwave preview</p>
-          </div>
-          <button
-            class="dialog-close dialog-close-inline"
-            type="button"
-            data-close-viewer
-            aria-label="Close resource viewer"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </header>
-        <div id="viewer-content" class="viewer-content"></div>
-      </div>
-    </dialog>
-
-    <dialog
-      id="confirm-dialog"
-      class="confirm-dialog"
-      aria-labelledby="confirm-heading"
-    >
-      <div class="confirm-shell">
-        <span class="confirm-mark" aria-hidden="true">!</span>
-        <p class="eyebrow">Confirm academy change</p>
-        <h2 id="confirm-heading">Remove access?</h2>
-        <p id="confirm-message">This change takes effect immediately.</p>
-        <div class="confirm-actions">
-          <button
-            class="button button-outline"
-            id="confirm-cancel"
-            type="button"
-          >
-            Keep access
-          </button>
-          <button
-            class="button button-danger"
-            id="confirm-accept"
-            type="button"
-          >
-            Remove access
-          </button>
-        </div>
-      </div>
-    </dialog>
-
-    <template id="payment-template">
-      <form class="surface-form payment-form">
-        <label class="field"
-          ><span>UPI reference</span
-          ><input
-            name="reference"
-            required
-            placeholder="Payment reference number"
-        /></label>
-        <label class="field"
-          ><span>Note (optional)</span
-          ><textarea
-            name="note"
-            rows="2"
-            placeholder="Any helpful note for the academy"
-          ></textarea>
-        </label>
-        <button class="button button-ink" type="submit">
-          Submit payment note
-        </button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </template>
-
-    <div
-      id="toast-region"
-      class="toast-region"
-      aria-label="Notifications"
-    ></div>
-    <script src="ui/components.js"></script>
-    <script src="script.js"></script>
   </body>
 </html>
