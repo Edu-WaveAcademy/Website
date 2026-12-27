@@ -102,10 +102,12 @@ const { check } = require("../ops/smoke");
     manifest.files[".nojekyll"],
     require("node:crypto").createHash("sha256").update("").digest("hex"),
   );
-  assert.ok(manifest.files["script.js"]);
+  const script = Object.keys(manifest.files).find((file) => /^script\.[a-f0-9]{12}\.js$/.test(file));
+  const stylesheet = Object.keys(manifest.files).find((file) => /^style\.[a-f0-9]{12}\.css$/.test(file));
+  assert.ok(script && stylesheet);
   for (const file of ["apps-script", "src", "tests", "README.md", "ui"])
     assert.equal(fs.existsSync("dist/" + file), false);
-  const bundledScript = fs.readFileSync("dist/script.js", "utf8");
+  const bundledScript = fs.readFileSync(path.join("dist", script), "utf8");
   assert.equal(bundledScript, fs.readFileSync("script.js", "utf8"));
   assert.doesNotMatch(bundledScript, /script\.google\.com\/macros|parentDashboard|adminDashboard/);
 
@@ -119,6 +121,7 @@ const { check } = require("../ops/smoke");
       file,
     ]),
   );
+  publicFiles.set("/", "index.html");
   const server = http.createServer((request, response) => {
     if (request.url === "/api") {
       response.setHeader("content-type", "application/json");
@@ -143,12 +146,12 @@ const { check } = require("../ops/smoke");
       response.end();
       return;
     }
-    if (fileName === "style.css" && missingAsset) {
+    if (fileName === stylesheet && missingAsset) {
       response.statusCode = 404;
       response.end();
       return;
     }
-    if (fileName === "style.css" && corruptAsset) {
+    if (fileName === stylesheet && corruptAsset) {
       response.end("stale cached CSS");
       return;
     }
@@ -169,10 +172,10 @@ const { check } = require("../ops/smoke");
       /Wrong deployed revision/,
     );
     corruptAsset = true;
-    await assert.rejects(check(url), /Asset checksum mismatch: style.css/);
+    await assert.rejects(check(url), /Asset checksum mismatch: style\.[a-f0-9]{12}\.css/);
     corruptAsset = false;
     missingAsset = true;
-    await assert.rejects(check(url), /style.css: HTTP 404/);
+    await assert.rejects(check(url), /style\.[a-f0-9]{12}\.css: HTTP 404/);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

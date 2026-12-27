@@ -11,22 +11,24 @@ async function check(siteUrl, apiUrl, expectedRevision) {
     assert.equal(response.status, 200, `${file}: HTTP ${response.status}`);
     return response;
   }
-  const html = await (await get("index.html")).text();
+  const html = await (await get("")).text();
   assert.match(html, /<title>.*Eduwave/i);
   assert.match(html, /href="#abacus">Abacus<\/a>/);
   assert.match(html, /href="#learning">Learning<\/a>/);
-  assert.match(await (await get("script.js")).text(), /createLearningSite/);
+  const stylesheet = html.match(/href="(style\.[a-f0-9]{12}\.css)"/)?.[1];
+  const script = html.match(/src="(script\.[a-f0-9]{12}\.js)"/)?.[1];
+  assert.ok(stylesheet && script, "Page must reference versioned CSS and JavaScript");
+  assert.match(await (await get(script)).text(), /createLearningSite/);
   assert.equal((await (await get("healthz")).text()).trim(), "ok");
   const release = await (await get("release.json")).json();
   if (expectedRevision)
     assert.equal(release.revision, expectedRevision, "Wrong deployed revision");
-  for (const file of [
-    "index.html",
-    "style.css",
-    "script.js",
-    "healthz",
-  ]) {
+  for (const file of ["index.html", stylesheet, script, "healthz"]) {
     assert.ok(release.files?.[file], `Release manifest missing ${file}`);
+  }
+  assert.equal(createHash("sha256").update(html).digest("hex"), release.files["index.html"], "Homepage does not match index.html");
+  for (const file of [stylesheet, script]) {
+    assert.equal(file.split(".")[1], release.files[file].slice(0, 12), `Wrong version for ${file}`);
   }
   for (const [file, hash] of Object.entries(release.files)) {
     if (file === ".nojekyll") {
