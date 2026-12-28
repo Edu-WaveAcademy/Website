@@ -24,8 +24,26 @@ const practiceTips = {
 };
 
 const classDescriptions = {
-  10: 'Find free Class 10 sample paper PDFs for Mathematics, Science, Social Science, English and Hindi. Choose your subject and practise with two printable papers.',
-  12: 'Download free Class 12 English Core and Business Studies sample paper PDFs. Each subject has two printable papers for exam practice.',
+  10: 'Find free Class 10 sample papers with solutions for Mathematics, Science, Social Science, English and Hindi. Each subject has two printable PDFs.',
+  12: 'Download free Class 12 English Core and Business Studies sample papers with solutions. Each subject has two printable PDFs.',
+};
+
+// Counts and PDF page numbers were checked against the public files in samples/.
+const paperDetails = {
+  '10/english': { questions: 11, solutionStarts: { 1: 11, 2: 12 }, coverage: 'Reading skills, grammar and creative writing, and literature' },
+  '10/english-communication': { questions: 12, solutionStarts: { 1: 8, 4: 8 }, coverage: 'Reading skills, writing skills, grammar, and literature' },
+  '10/hindi': { questions: 15, solutionStarts: { 1: 7, 2: 7 }, coverage: 'Unseen passages, grammar, textbook and Kritika questions, and creative writing' },
+  '10/hindi-b': { questions: 16, solutionStarts: { 1: 7, 2: 7 }, coverage: 'Unseen passages, grammar, textbook and supplementary reader questions, and creative writing' },
+  '10/mathematics': { questions: 38, solutionStarts: { 1: 9, 2: 8 }, coverage: 'Multiple-choice, assertion and reason, written, and case-study questions' },
+  '10/science': { questions: 39, solutionStarts: { 1: 10, 2: 11 }, coverage: 'Biology, Chemistry, and Physics, each in its own section' },
+  '10/social-science': { questions: 38, solutionStarts: { 1: 9, 2: 8 }, coverage: 'History, Geography, Political Science, and Economics, including map questions' },
+  '12/business-studies': { questions: 34, solutionStarts: { 1: 8, 2: 6 }, coverage: 'Management and business finance, with case-based and written questions' },
+  '12/english': { questions: 13, solutionStarts: { 1: 12, 2: 11 }, coverage: 'Reading skills, creative writing, and literature' },
+};
+
+const cbseReferences = {
+  10: 'https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html',
+  12: 'https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html',
 };
 
 function homepageClassLinks() {
@@ -131,21 +149,33 @@ function writeSearchPages(out, stylesheet) {
     for (const subject of gradeSubjects) {
       const { key, name, papers } = subject;
       const route = subjectPath(subject);
-      const paperNumbers = papers.map(paper => paper.number).join(' and ');
-      const downloads = papers.map(({ file, number }) =>
-        `<a href="/${file}" download>Download Paper ${number} (PDF)</a>`).join('\n        ');
-      const tip = practiceTips[`${grade}/${key}`];
-      if (!tip) throw new Error(`Missing revision guidance for Class ${grade} ${name}`);
+      const subjectKey = `${grade}/${key}`;
+      const tip = practiceTips[subjectKey];
+      const details = paperDetails[subjectKey];
+      if (!tip || !details) throw new Error(`Missing paper information for Class ${grade} ${name}`);
+      const downloads = papers.map(({ file, number }) => {
+        const solutionStart = details.solutionStarts[number];
+        if (!solutionStart) throw new Error(`Missing solutions page for ${file}`);
+        return `<div class="sample-paper-download">
+          <a href="/${file}" download>Download Paper ${number} (PDF)</a>
+          <small>Solution section from PDF page ${solutionStart}</small>
+        </div>`;
+      }).join('\n        ');
       writePage({
-        title: `Class ${grade} ${name} Sample Papers`,
-        description: `Download Class ${grade} ${name} sample papers ${paperNumbers} as free printable PDFs. Use them to practise before your exams.`,
+        title: `Class ${grade} ${name} Sample Papers with Solutions`,
+        description: `Download two free Class ${grade} ${name} sample paper PDFs with solutions. Each paper has ${details.questions} questions for a 3-hour practice exam.`,
         route, crumbs: [homeCrumb, gradeCrumb, [name, route]],
         content: `<h2>Free PDF downloads</h2>
       <div class="worksheet-results">
         ${downloads}
       </div>
-      <h2>How to use these papers</h2>
+      <h2>Paper format</h2>
+      <p>Each paper has ${details.questions} questions and is worth 80 marks. Allow 3 hours.</p>
+      <p>${escapeHtml(details.coverage)}.</p>
+      <h2>How to practise</h2>
+      <p>Try the questions first, then use the solutions in the same PDF to check your work.</p>
       <p>${escapeHtml(tip)}</p>
+      <p>For the board’s own benchmark paper, see the <a href="${cbseReferences[grade]}">official CBSE Class ${grade} sample papers and marking schemes</a>.</p>
       <p><a href="${gradeRoute}">Browse all Class ${grade} subjects</a></p>`,
       });
     }

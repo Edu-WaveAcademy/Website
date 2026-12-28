@@ -120,6 +120,14 @@ const { check } = require("../ops/smoke");
     const leaf = fs.readFileSync(`dist/${subjectRoute}index.html`, "utf8");
     const links = Array.from(leaf.matchAll(/href="\/(samples\/[^"]+\.pdf)"/g), match => match[1]);
     assert.deepEqual(links, papers.map(({ file }) => file));
+    assert.match(leaf, /<title>[^<]+Sample Papers with Solutions \| Eduwave Academy<\/title>/);
+    assert.equal([...leaf.matchAll(/Solution section from PDF page \d+/g)].length, papers.length);
+    assert.match(leaf, /worth 80 marks\. Allow 3 hours\./);
+    if (grade === "10" && key === "science") {
+      assert.match(leaf, /download>Download Paper 1 \(PDF\)<\/a>\s+<small>Solution section from PDF page 10/);
+      assert.match(leaf, /download>Download Paper 2 \(PDF\)<\/a>\s+<small>Solution section from PDF page 11/);
+      assert.match(leaf, /39 questions/);
+    }
     assert.doesNotMatch(leaf, /worksheet-service|script\.google\.com|<form\b/);
   }
   assert.equal(fs.existsSync('dist/worksheet-service'), false);

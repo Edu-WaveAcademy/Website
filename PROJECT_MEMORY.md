@@ -123,3 +123,11 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - D:\AI\Eduwave Website | codex/unified-portal-revamp | e85c1131170c893d541f3177d49b7b3c86c59154.
 - The signed-in Eduwave Academy account had no verified property. Use Google's HTML tag for the exact HTTPS URL-prefix property to enable the authorized sitemap submission. Stage the homepage tag separately and verify it in the package and on the live homepage.
 - npm run build preserved the ownership tag in the release homepage. The packaged audit passed across 12 pages and 18 public PDF links with zero findings.
+
+
+### 2026-12-28 - EDU-SEO-2026-02 - authorized release checkpoint
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 1ee4e0f200a427c8d5131c29c31210e010826f63.
+- User authorized committing, pushing and deploying the reviewed updates for all nine subject pages, verifying the live result, recording it in the SEO notes and keeping daily Google ranking checks active.
+- Release scope is the page generator, one stylesheet rule, production tests, and ranking notes. In an isolated export, the three changed files were byte-identical to the reviewed candidate. npm test passed 28 subtests and release smoke. The packaged SEO audit passed 12 HTML pages and 18 public PDFs with zero findings.
+- Confirmed the existing device-only ranking automation is active with its daily 21-check schedule. Next verify the exact Pages revision, all nine live pages, and the public PDF checksums before closing the release note.

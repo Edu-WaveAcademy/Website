@@ -595,6 +595,7 @@ h3 {
 .paper-subject-links a, .sample-paper-page p > a { color: var(--forest-dark); }
 .sample-paper-page { max-width: 56rem; }
 .sample-paper-page h2 { margin-top: 1.75rem; }
+.sample-paper-download { display: grid; gap: 0.35rem; }
 .worksheet-browser {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
