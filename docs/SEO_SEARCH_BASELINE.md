@@ -26,3 +26,10 @@ The live site was serving revision `1ee4e0f`. I searched Google Web on desktop w
 ## Follow-up
 
 Check Search Console coverage and repeat the same Google queries when the pages become visible. Record the date, location, device, organic position or first-page absence, and any relevant Search Console impressions and clicks. Review the top three to five actual results when a page is below position five. Use verified differences that help students prepare, such as complete solutions, clearer paper format, or relevant practice resources. Publication and indexing status need separate evidence before attributing a ranking change to the updated content.
+
+## Live release on 28 December 2026
+
+- GitHub Pages published revision `58e1a9c73c20e6b5bc09e62801c455dd52795480` after the source, browser, release, and container checks passed. [Deployment run](https://github.com/Edu-WaveAcademy/Website/actions/runs/52212880440)
+- All nine public subject pages matched the tested package byte for byte, including titles, descriptions, paper format and solution locations. The Science page showed 39 questions and solution sections starting on PDF pages 10 and 11.
+- Release smoke checked all published checksums. All 18 PDF hashes matched the approved originals. The live SEO audit checked 12 HTML pages and 18 PDF links with zero findings.
+- The daily device-only ranking check remains active on the existing schedule. This release verifies what the site serves. Google indexing and ranking are measured separately at follow-up.

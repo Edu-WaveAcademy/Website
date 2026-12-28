@@ -131,3 +131,10 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - User authorized committing, pushing and deploying the reviewed updates for all nine subject pages, verifying the live result, recording it in the SEO notes and keeping daily Google ranking checks active.
 - Release scope is the page generator, one stylesheet rule, production tests, and ranking notes. In an isolated export, the three changed files were byte-identical to the reviewed candidate. npm test passed 28 subtests and release smoke. The packaged SEO audit passed 12 HTML pages and 18 public PDFs with zero findings.
 - Confirmed the existing device-only ranking automation is active with its daily 21-check schedule. Next verify the exact Pages revision, all nine live pages, and the public PDF checksums before closing the release note.
+
+
+### 2026-12-28 - EDU-SEO-2026-02 - live rollout verified
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 1ee4e0f200a427c8d5131c29c31210e010826f63 | deployed 58e1a9c73c20e6b5bc09e62801c455dd52795480. The user authorized committing, pushing and deploying all nine updated subject pages, live verification, notes and continued daily ranking checks.
+- GitHub Actions 52212880440 passed source, browser, package, container security and Pages verification. Live node ops/smoke.js passed the exact expected revision and published hashes. All nine live HTML pages were byte-identical to the tested package and 18 public PDF hashes matched the source files. Live audit.py --url https://eduwaveacademy.in returned 12 HTML pages, 18 PDF links and zero findings.
+- Recorded verification in docs/SEO_SEARCH_BASELINE.md. Existing daily ranking automation 8410c21d-30c8-48d0-a7f3-0ce6b2cb5064 remained active on its original schedule. No ranking movement or indexing was inferred from the deploy. Next evidence is the scheduled post-index Google and Search Console check. No workflow bypass. Concurrent Apps Script and worksheet redesign changes were excluded.
