@@ -109,6 +109,10 @@ const { check } = require("../ops/smoke");
   assert.ok(Object.keys(manifest.files).filter(file => /\.pdf$/i.test(file)).every(file => file.startsWith('samples/')));
   const { publicSubjects } = require("../src/features/worksheets/catalog.cjs");
   const packagedHome = fs.readFileSync("dist/index.html", "utf8");
+  assert.ok(manifest.files["favicon.svg"]);
+  for (const file of Object.keys(manifest.files).filter((file) => file.endsWith(".html"))) {
+    assert.match(fs.readFileSync(`dist/${file}`, "utf8"), /rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/, file);
+  }
   for (const { grade, key, papers } of publicSubjects()) {
     const gradeRoute = `sample-papers/class-${grade}/`;
     const subjectRoute = `${gradeRoute}${key}/`;

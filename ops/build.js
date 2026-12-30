@@ -27,6 +27,7 @@ for (const [source, attribute] of [['style.css', 'href'], ['script.js', 'src']])
   fs.writeFileSync(path.join(out, filename), content);
 }
 fs.writeFileSync(path.join(out, 'index.html'), html);
+fs.copyFileSync(path.join(root, 'favicon.svg'), path.join(out, 'favicon.svg'));
 writeSearchPages(out, stylesheet);
 const samples = require('../src/features/worksheets/catalog.cjs').publicSamples();
 for (const match of html.matchAll(/href="(samples\/[^"]+)"/g)) {

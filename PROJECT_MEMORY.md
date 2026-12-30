@@ -170,3 +170,19 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - Academy-authorized MailApp sent the test OTP, verification saved one email-only lead with no opt-in, and the test row was cleared and rechecked after reload. The verified catalog returned 18 bonus papers. Class 10 Science Paper 3 matched the original SHA-256; anonymous and unreleased requests were denied.
 - Isolated npm test passed 30 subtests and production smoke. Source and packaged Edge regressions and the SEO audit (12 pages, 18 public PDF links, zero findings) passed. Existing public samples and homepage hero remain unchanged.
 - Next: promote via Pages CI, verify the deployed manifest and gate in a browser, then archive v1 while preserving it for rollback.
+
+### 2026-12-30 - EDU-UI-2026-12 - browser tab logo request
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 18b6981e29ccc4f944637fdc7796159f3205c295. User pointed to the globe beside the Eduwave page title. Add a favicon using the existing book-and-pencil logo mark.
+- Live homepage returned 200 without an icon link and /favicon.ico returned 404. Link a small vector version of the mark on the homepage and generated paper pages, include it in the release package and verify it in Edge. Preserve concurrent homepage and backend drafts. This request does not authorize a push or deployment.
+
+### 2026-12-30 - EDU-UI-2026-12 - browser tab logo verified
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start/end 18b6981e29ccc4f944637fdc7796159f3205c295. Added a 48 px SVG version of the Eduwave book-and-pencil mark. Linked it from the homepage and generated sample-paper pages, allowlisted it for the production build, and added a package regression check.
+- npm test passed all 30 subtests and release smoke in an isolated package based on the starting commit. Edge automatically fetched the correct favicon from the packaged homepage and Class 10 Science page, decoded it at 48 px square, and rendered the preview. Unrelated working changes were preserved.
+- Verified locally. Current task has no commit, push or production publication. Next check after an authorized release: confirm that the live homepage and sample-paper page serve and display the favicon.
+
+### 2026-12-31 - EDU-UI-2026-12 - scoped release authorization
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | starting and live revision 18b6981e29ccc4f944637fdc7796159f3205c295. User authorized committing, pushing and deploying the browser-tab logo fix only.
+- Stage the isolated candidate that passed all 30 npm subtests, release smoke and the Edge favicon fetch check. Exclude unrelated homepage, enquiry and backend drafts. Publish through Pages, match the public revision and observe the live favicon in an Edge tab.

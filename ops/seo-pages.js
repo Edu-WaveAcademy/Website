@@ -73,6 +73,7 @@ function renderPage({ title, description, route, crumbs, content, stylesheet }) 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#17352c">
     <title>${escapeHtml(title)} | ${academy}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${canonical}">
     <meta property="og:type" content="website">
