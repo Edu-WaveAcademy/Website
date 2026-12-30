@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#17352c" />
     <meta name="google-site-verification" content="rU0Y8kaW_D2n9g3fT5DkgZCDxFwYgPikM_rVNbUi-R0" />
-    <meta name="worksheet-service" content="https://script.google.com/macros/s/AKfycbyzWKwFb5am0sD-H264G62g-Px9d0L7kuRxTI9Cll0EDq2xwmFZ7tGo8IMffkwD2Uo1Xw/exec" />
+    <meta name="worksheet-service" content="https://script.google.com/macros/s/AKfycbzENFRCxI6ntkyvtdcjEFB6c-8xQEi2yQawMvXt60rrylbfhp7p8W1pTNI6g8wjl2mbhg/exec" />
     <meta
       name="description"
       content="Download free Class 10 and Class 12 sample papers by subject. Younger learners can practise maths with the interactive abacus and Number Flash."
@@ -97,22 +97,39 @@
                 <a href="samples/class-12-english-paper-1.pdf" download>Class 12 English Core (PDF)</a>
               </div>
             </noscript>
+            <div id="worksheet-unlock" class="worksheet-unlock" hidden>
+              <div class="worksheet-unlock-heading">
+                <span class="worksheet-unlock-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
+                </span>
+                <div>
+                  <h4>Two extra papers</h4>
+                  <p>Get a one-time code in your Gmail. No password needed.</p>
+                </div>
+              </div>
+              <form id="worksheet-access" class="worksheet-gate">
+                <div class="worksheet-gate-row">
+                  <label>Gmail address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@gmail.com" required /></label>
+                  <button class="button button-ink" type="submit">Send code</button>
+                </div>
+                <p class="worksheet-gate-note">Eduwave saves your verified email to record access. <a href="mailto:studywitheduwaveacademy@gmail.com">Request deletion</a>.</p>
+              </form>
+              <form id="worksheet-verify" class="worksheet-gate" hidden>
+                <div class="worksheet-gate-row">
+                  <label>Verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="worksheet-code-note" required /></label>
+                  <button class="button button-ink" type="submit">Verify and unlock</button>
+                </div>
+                <div class="worksheet-verify-footer">
+                  <p id="worksheet-code-note" class="worksheet-gate-note">The six-digit code expires in 10 minutes.</p>
+                  <button id="worksheet-restart" type="button">Change Gmail or request another code</button>
+                </div>
+              </form>
+              <p id="worksheet-demo-note" class="worksheet-demo-note" hidden></p>
+            </div>
+            <p id="worksheet-status" role="status"></p>
+            <ul id="worksheet-extended"></ul>
           </div>
         </div>
-        <form id="worksheet-access" hidden>
-          <h3>Get the rest of the papers</h3>
-          <p>Parents or guardians only. Eduwave records these details to provide library access. Academy updates are optional. For questions or deletion requests, email <a href="mailto:studywitheduwaveacademy@gmail.com">the academy</a>.</p>
-          <div class="worksheet-filters">
-            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-            <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="24" required /></label>
-            <label>City<input name="city" autocomplete="address-level2" maxlength="80" required /></label>
-          </div>
-          <p><label><input type="checkbox" name="guardian" required /> I am a parent or guardian requesting access.</label></p>
-          <p><label><input type="checkbox" name="updates" /> Send me Eduwave updates.</label></p>
-          <button class="button button-ink" type="submit">Unlock worksheets</button>
-        </form>
-        <p id="worksheet-status" role="status"></p>
-        <ul id="worksheet-extended"></ul>
       </section>
 
       <section id="activity-library" class="activity-library" aria-labelledby="library-title">

@@ -1020,12 +1020,23 @@ module.exports = function startWorksheetLibrary(document) {
   const results = document.querySelector('#worksheet-results');
   const more = document.querySelector('#worksheet-more');
   const form = document.querySelector('#worksheet-access');
+  const unlock = document.querySelector('#worksheet-unlock');
   const status = document.querySelector('#worksheet-status');
   const extended = document.querySelector('#worksheet-extended');
-  const endpoint = document.querySelector('[name="worksheet-service"]').content;
-  const enabled = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  const verify = document.querySelector('#worksheet-verify');
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(document.location.hostname);
+  const preview = local && new URLSearchParams(document.location.search).get('preview') === '1';
+  const endpoint = preview ? '/__worksheet-demo' : document.querySelector('[name="worksheet-service"]').content;
+  const enabled = preview || (!local && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint));
   let access;
-  form.hidden = !enabled;
+  let challenge;
+  unlock.hidden = !enabled;
+  document.querySelector('#worksheet-demo-note').hidden = !preview;
+  if (preview) {
+    for (const link of document.querySelectorAll('[data-worksheet-class]')) {
+      link.href = `?preview=1&class=${link.dataset.worksheetClass}#worksheets`;
+    }
+  }
   async function api(body) {
     const response = await fetch(endpoint, {
       method: 'POST', body: JSON.stringify(body), credentials: 'omit',
@@ -1039,20 +1050,55 @@ module.exports = function startWorksheetLibrary(document) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('button');
-    if (button.disabled) return;
-    button.disabled = true;
-    status.textContent = 'Opening the library...';
+    if (!enabled || button.disabled) return;
     const fields = new FormData(form);
+    const email = String(fields.get('email')).trim().toLowerCase();
+    if (!/^[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[\w.\-]+)?@gmail\.com$/.test(email)) {
+      status.textContent = 'Enter a Gmail address ending in @gmail.com.';
+      form.elements.email.focus();
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending your verification code...';
     try {
-      access = await api({ action: 'unlock', email: fields.get('email'), phone: fields.get('phone'),
-        city: fields.get('city'), guardian: fields.has('guardian'), updates: fields.has('updates') });
-      form.reset();
+      const reply = await api({ action: 'requestCode', email });
+      challenge = reply.challenge;
       form.hidden = true;
-      status.textContent = 'Library unlocked for this visit.';
+      verify.reset();
+      verify.hidden = false;
+      verify.elements.code.focus();
+      status.textContent = preview ? 'Demo code ready: 246810.' : 'Code sent. Check your inbox and spam folder.';
+    } catch (error) { status.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+  verify.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = verify.querySelector('[type=submit]');
+    if (!challenge || button.disabled) return;
+    button.disabled = true;
+    const restart = document.querySelector('#worksheet-restart');
+    restart.disabled = true;
+    status.textContent = 'Checking your code...';
+    try {
+      access = await api({ action: 'verifyCode', challenge, code: verify.elements.code.value.trim() });
+      challenge = null;
+      form.reset();
+      verify.reset();
+      verify.hidden = true;
+      unlock.hidden = true;
+      status.textContent = 'Extra papers unlocked for this visit.';
       render();
-    } catch (error) {
-      status.textContent = error.message;
-    } finally { button.disabled = false; }
+      extended.querySelector('button')?.focus();
+    } catch (error) { status.textContent = error.message; }
+    finally { button.disabled = false; restart.disabled = false; }
+  });
+  document.querySelector('#worksheet-restart').addEventListener('click', () => {
+    challenge = null;
+    verify.hidden = true;
+    verify.reset();
+    form.hidden = false;
+    form.elements.email.focus();
+    status.textContent = '';
   });
   function option(select, value, label) {
     const el = document.createElement('option');
@@ -1070,7 +1116,7 @@ module.exports = function startWorksheetLibrary(document) {
   function render() {
     const group = groups.find(([grade, key]) => grade === classFilter.value && key === subjectFilter.value);
     if (!group) return;
-    const [grade, key, name, second, extra] = group;
+    const [grade, key, name, second] = group;
     const links = [1, second].map(number => {
       const link = document.createElement('a');
       link.href = samplePath(grade, key, number);
@@ -1081,11 +1127,11 @@ module.exports = function startWorksheetLibrary(document) {
     selection.textContent = name;
     results.replaceChildren(...links);
     more.textContent = `Two sample papers for Class ${grade} ${name}.`;
-    if (enabled) more.append(` ${extra} additional papers in the extended library.`);
     if (second !== 2) more.append(' This subject uses Paper 4 as its second sample.');
     extended.replaceChildren();
-    for (const entry of access?.items ?? []) {
-      if (entry.grade !== grade || entry.subject !== key) continue;
+    const items = (access?.items ?? []).filter(entry => entry.grade === grade && entry.subject === key);
+    if (access) more.append(` ${items.length} bonus ${items.length === 1 ? 'paper' : 'papers'} available now.`);
+    for (const entry of items) {
       const row = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';

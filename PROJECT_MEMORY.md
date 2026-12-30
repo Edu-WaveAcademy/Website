@@ -163,3 +163,10 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - D:\AI\Eduwave Website | codex/unified-portal-revamp | base e2c860978a3778690931d31f636fc41efff39028. Applied only the Soroban fix and its test and rebuilt the tracked frontend bundle against committed inputs.
 - npm test passed all 28 subtests and supporting checks. npm run build packaged 36 public files. Edge passed tests/learning-browser.test.cjs against the package at http://127.0.0.1:4196, including the five-term total checked once.
 - Next: publish this commit through the Pages workflow and repeat the complete addition round on production.
+
+### 2026-12-30 - EDU-MAT-2026-04 - Gmail worksheet release candidate
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 686048b8bd0d48dd35c8aaad65e68c983e1854b6. User authorized release of the tested gate only. Preserve the homepage draft and keep the planned enquiry demo local.
+- Academy-authorized MailApp sent the test OTP, verification saved one email-only lead with no opt-in, and the test row was cleared and rechecked after reload. The verified catalog returned 18 bonus papers. Class 10 Science Paper 3 matched the original SHA-256; anonymous and unreleased requests were denied.
+- Isolated npm test passed 30 subtests and production smoke. Source and packaged Edge regressions and the SEO audit (12 pages, 18 public PDF links, zero findings) passed. Existing public samples and homepage hero remain unchanged.
+- Next: promote via Pages CI, verify the deployed manifest and gate in a browser, then archive v1 while preserving it for rollback.

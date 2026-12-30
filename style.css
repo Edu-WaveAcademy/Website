@@ -644,10 +644,42 @@ h3 {
 .worksheet-results a:hover { background: var(--lime); }
 .worksheet-more { margin: 0.75rem 0 0; color: var(--forest-dark); }
 .worksheet-more:empty, #worksheet-status:empty, #worksheet-extended:empty { display: none; }
-#worksheet-access { margin-block-start: 1.2rem; }
-#worksheet-access .worksheet-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.worksheet-filters input { padding: .6rem; border: 1px solid var(--line); border-radius: .6rem; }
-#worksheet-access { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+.worksheet-unlock {
+  max-width: 40rem;
+  margin-block-start: 1.2rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid #c9d2be;
+  border-radius: .75rem;
+  background: var(--white);
+}
+.worksheet-unlock[hidden], .worksheet-gate[hidden], .worksheet-demo-note[hidden] { display: none; }
+.worksheet-unlock-heading { display: flex; align-items: flex-start; gap: .75rem; }
+.worksheet-unlock-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.35rem;
+  aspect-ratio: 1;
+  border-radius: .55rem;
+  background: var(--lime-soft);
+  color: var(--forest-dark);
+}
+.worksheet-unlock h4 { margin: 0; color: var(--forest-dark); font: 700 1.05rem/1.35 var(--font-heading); }
+.worksheet-unlock-heading p { margin: .18rem 0 0; color: var(--ink-muted); }
+.worksheet-gate-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; align-items: end; margin-block-start: .9rem; }
+.worksheet-gate label { display: grid; min-width: 0; gap: .28rem; font-weight: 700; }
+.worksheet-gate input { min-height: 2.75rem; width: 100%; padding: .55rem .7rem; border: 1px solid #84947e; border-radius: .45rem; background: var(--paper); color: var(--ink); }
+.worksheet-gate input[name="code"] { letter-spacing: .18em; }
+.worksheet-gate-row .button { min-height: 2.75rem; padding: .55rem 1rem; border-radius: .45rem; }
+.worksheet-gate-note, .worksheet-demo-note { margin: .6rem 0 0; color: var(--ink-muted); font-size: .86rem; }
+.worksheet-gate-note a, #worksheet-restart { color: var(--forest-dark); text-underline-offset: .2em; }
+.worksheet-verify-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: .7rem; }
+#worksheet-restart { min-height: 2.75rem; padding: .35rem 0; border: 0; background: transparent; text-align: left; text-decoration: underline; }
+.worksheet-demo-note { padding-top: .55rem; border-top: 1px dashed var(--line); }
+.worksheet-downloads #worksheet-status { margin-block: .65rem 0; }
+@media (max-width: 520px) {
+  .worksheet-gate-row { grid-template-columns: minmax(0, 1fr); }
+  .worksheet-gate-row .button { width: 100%; }
+}
 #worksheet-extended { display: grid; gap: .5rem; padding-left: 0; list-style: none; }
 @media (max-width: 500px) {
   body .practice-header { grid-template-columns: 1fr; gap: .2rem; padding-block: .3rem; }
