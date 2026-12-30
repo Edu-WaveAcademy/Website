@@ -49,7 +49,6 @@ module.exports = function createLearningExperience({ document, window, setTimeou
   let challengeIndex = 0;
   let challenge = null;
   let terms = null;
-  let step = 0;
   let round = 0;
   const sums = [[5,25,12,32,7], [8,6,21,15,4], [4,17,9,22,8]];
   const levels = {starter: [3,1,1600], steady: [5,1,1100], stretch: [5,2,900]};
@@ -83,11 +82,14 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       const adding = $('#abacus-mode').value === 'add';
       $('#abacus-custom-form').hidden = adding;
       $('#abacus-digits').closest('label').hidden = adding;
+      $('#abacus-target').closest('.learning-target').hidden = adding;
+      $('#abacus-intro-guide').hidden = adding;
+      $('#abacus-addition-guide').hidden = !adding;
       $('#abacus-equation').hidden = !adding;
-      setText('#abacus-heading', adding ? 'Build a running total' : 'Make the target number');
+      setText('#abacus-heading', adding ? 'Add the numbers' : 'Make the target number');
+      setText('#abacus-check', adding ? 'Check total' : 'Check number');
       setText('#abacus-new-challenge', adding ? 'Next sum' : 'Next target');
       terms = adding ? sums[round] : null;
-      step = 0;
       board = soroban.reset(board);
       if (adding) showSum(); else showChallenge();
       renderBoard();
@@ -106,7 +108,6 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       if (terms) {
         round = (round + 1) % sums.length;
         terms = sums[round];
-        step = 0;
         board = soroban.reset(board);
         showSum();
         renderBoard();
@@ -130,7 +131,6 @@ module.exports = function createLearningExperience({ document, window, setTimeou
       renderBoard();
     });
     $('#abacus-reset').addEventListener('click', () => {
-      if (terms) { step = 0; showSum(); }
       board = soroban.reset(board);
       renderBoard();
       setText('#abacus-feedback', terms ? 'Start the sum again from zero.' : 'Beads reset. The target is unchanged.');
@@ -295,25 +295,18 @@ module.exports = function createLearningExperience({ document, window, setTimeou
   }
 
   function showSum() {
-    const done = step === terms.length;
-    setText('#abacus-target-count', done ? 'Complete' : `Step ${step+1} of ${terms.length}`);
-    const prompt = done ? 'Finished' : (step ? 'Add ' : 'Set ') + terms[step];
-    setText('#abacus-target', prompt);
-    setText('#abacus-equation', terms.join(' + ') + '   |   ' + prompt);
+    setText('#abacus-equation', terms.join(' + ') + ' = ?');
   }
 
   function checkAbacus() {
     const value = soroban.getValue(board);
     if (terms) {
-      if (step === terms.length) return;
-      const expected = terms.slice(0, step + 1).reduce((a,b) => a+b, 0);
-      if (value !== expected) {
-        setText('#abacus-feedback', `Your beads show ${value}. Adjust them and check this step again.`);
-        return;
-      }
-      step++;
-      showSum();
-      setText('#abacus-feedback', step === terms.length ? `Correct! The sum is ${value}.` : `Correct: ${value}. Keep the beads here and add ${terms[step]}.`);
+      const expected = terms.reduce((total, number) => total + number, 0);
+      const correct = value === expected;
+      audio.playCue(correct ? 'success' : 'tap');
+      setText('#abacus-feedback', correct
+        ? `Correct! The sum is ${value}.`
+        : `Your beads show ${value}. Adjust them and check the total again.`);
       return;
     }
     const correct = value === challenge.target;

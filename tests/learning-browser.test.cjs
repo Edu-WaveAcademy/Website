@@ -92,33 +92,39 @@ const { chromium } = require('playwright');
 
     await page.setViewportSize({width: 740, height: 320});
     await page.locator('#abacus-mode').selectOption('add');
+    const equation = page.locator('#abacus-equation');
+    const checkTotal = page.getByRole('button', { name: 'Check total', exact: true });
+    assert.equal(await equation.textContent(), '5 + 25 + 12 + 32 + 7 = ?');
+    assert.equal(await page.locator('#abacus-target').isVisible(), false);
     const board = page.locator('#soroban-board');
     await board.scrollIntoViewIfNeeded();
     assert.ok((await board.boundingBox()).height <= 280);
     assert.notEqual(await page.locator('.practice-header').evaluate(el => getComputedStyle(el).position), 'sticky');
-    await page.locator('#abacus-check').click();
-    assert.match(await page.locator('#abacus-feedback').textContent(), /again/);
-    await page.locator('[data-bead-focus="h-4"]').click();
-    await page.locator('#abacus-check').click();
-    assert.equal(await page.locator('#abacus-target').textContent(), 'Add 25');
-    assert.equal(await page.locator('#abacus-current-value').textContent(), '5');
-    await page.locator('[data-bead-focus="h-4"]').click();
-    await page.locator('[data-bead-focus="e-3-2"]').click();
-    await page.locator('#abacus-check').click();
-    assert.equal(await page.locator('#abacus-target').textContent(), 'Add 12');
-    assert.equal(await page.locator('#abacus-current-value').textContent(), '30');
     for (const [total, moves] of [
+      [5, ['h-4']],
+      [30, ['h-4', 'e-3-2']],
       [42, ['e-3-3', 'e-4-1']],
       [74, ['h-3', 'e-3-2', 'e-4-3']],
       [81, ['e-3-2', 'e-4-1']],
     ]) {
       for (const move of moves) await page.locator(`[data-bead-focus="${move}"]`).click();
-      await page.locator('#abacus-check').click();
       assert.equal(await page.locator('#abacus-current-value').textContent(), String(total));
     }
+    await checkTotal.click();
     assert.match(await page.locator('#abacus-feedback').textContent(), /sum is 81/);
     await page.locator('#abacus-reset').click();
-    assert.equal(await page.locator('#abacus-target').textContent(), 'Set 5');
+    assert.equal(await page.locator('#abacus-current-value').textContent(), '0');
+    assert.equal(await equation.textContent(), '5 + 25 + 12 + 32 + 7 = ?');
+    await page.locator('[data-bead-focus="h-4"]').click();
+    await checkTotal.click();
+    assert.match(await page.locator('#abacus-feedback').textContent(), /Your beads show 5.*check the total again/);
+    assert.equal(await page.locator('#abacus-current-value').textContent(), '5');
+    await page.getByRole('button', { name: 'Next sum' }).click();
+    assert.equal(await equation.textContent(), '8 + 6 + 21 + 15 + 4 = ?');
+    assert.equal(await page.locator('#abacus-current-value').textContent(), '0');
+    await page.locator('#abacus-mode').selectOption('intro');
+    assert.equal(await equation.isVisible(), false);
+    assert.equal(await page.getByRole('button', { name: 'Check number' }).isVisible(), true);
     await page.setViewportSize({width: 1280, height: 900});
 
     await page.locator('[data-activity-back]').click();

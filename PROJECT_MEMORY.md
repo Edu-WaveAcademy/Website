@@ -138,3 +138,28 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - D:\AI\Eduwave Website | codex/unified-portal-revamp | start 1ee4e0f200a427c8d5131c29c31210e010826f63 | deployed 58e1a9c73c20e6b5bc09e62801c455dd52795480. The user authorized committing, pushing and deploying all nine updated subject pages, live verification, notes and continued daily ranking checks.
 - GitHub Actions 52212880440 passed source, browser, package, container security and Pages verification. Live node ops/smoke.js passed the exact expected revision and published hashes. All nine live HTML pages were byte-identical to the tested package and 18 public PDF hashes matched the source files. Live audit.py --url https://eduwaveacademy.in returned 12 HTML pages, 18 PDF links and zero findings.
 - Recorded verification in docs/SEO_SEARCH_BASELINE.md. Existing daily ranking automation 8410c21d-30c8-48d0-a7f3-0ce6b2cb5064 remained active on its original schedule. No ranking movement or indexing was inferred from the deploy. Next evidence is the scheduled post-index Google and Search Console check. No workflow bypass. Concurrent Apps Script and worksheet redesign changes were excluded.
+
+### 2026-12-30 - EDU-IL-2026-11 - request and plan
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start e2c860978a3778690931d31f636fc41efff39028.
+- User asked to remove per-number checks from Soroban addition. Show the entire equation, let learners add each term on the same beads, and check the final total once. Keep retry, reset, next sum and number-setting practice available.
+- Verify a full sum without intermediate clicks, an incorrect retry that preserves beads, reset and next-sum behavior in the browser, and generated bundle freshness. Preserve concurrent worksheet work. No release authorization for this task.
+
+### 2026-12-30 - EDU-IL-2026-11 - outcome
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start/end e2c860978a3778690931d31f636fc41efff39028. Addition now shows the full equation and checks the final board total. Removed intermediate step state and kept editable beads after a wrong answer, as well as reset and next sum. Rebuilt script.js from the source modules.
+- node tools/build.cjs --frontend-only --check and scoped git diff --check passed. npm test passed 30 subtests plus structure, auth and release smoke in an isolated snapshot with the committed legacy Apps Script and current public and worksheet changes. The restricted run hit spawn EPERM before the approved retry passed.
+- Edge against packaged dist passed tests/learning-browser.test.cjs. Worked through 5 + 25 + 12 + 32 + 7 on the same beads and accepted 81 with one check. Verified incorrect feedback preserves 5, reset keeps the same sum, next sum clears the board, and switching back restores number practice. Landscape and responsive checks passed.
+- Local evidence only. No commit, push or deployment. Next check is a live addition round after an authorized Pages release.
+
+### 2026-12-30 - EDU-IL-2026-11 - scoped release authorization
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start e2c860978a3778690931d31f636fc41efff39028 | last observed production 58e1a9c73c20e6b5bc09e62801c455dd52795480.
+- User authorized committing, pushing and deploying the abacus addition fix alone. Start from committed production inputs, carry only the Soroban instructions, controller, generated bundle and regression checks. Leave the other homepage, worksheet and Apps Script work in place.
+- Verify the isolated candidate, use the existing Pages workflow, and complete the entire sum in a live browser with exactly one total check.
+
+### 2026-12-30 - EDU-IL-2026-11 - isolated release candidate verified
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | base e2c860978a3778690931d31f636fc41efff39028. Applied only the Soroban fix and its test and rebuilt the tracked frontend bundle against committed inputs.
+- npm test passed all 28 subtests and supporting checks. npm run build packaged 36 public files. Edge passed tests/learning-browser.test.cjs against the package at http://127.0.0.1:4196, including the five-term total checked once.
+- Next: publish this commit through the Pages workflow and repeat the complete addition round on production.
