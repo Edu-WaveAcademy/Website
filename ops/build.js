@@ -14,13 +14,14 @@ let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const classLinksMarker = '<!-- class-paper-links -->';
 if (!html.includes(classLinksMarker)) throw new Error('Missing class paper links marker');
 html = html.replace(classLinksMarker, homepageClassLinks());
-let stylesheet;
+let stylesheet, contactScript;
 // A new page must load its matching assets even in a browser with the old site cached.
-for (const [source, attribute] of [['style.css', 'href'], ['script.js', 'src']]) {
+for (const [source, attribute] of [['style.css', 'href'], ['script.js', 'src'], ['contact.js', 'src']]) {
   const content = fs.readFileSync(path.join(root, source));
   const { name, ext } = path.parse(source);
   const filename = `${name}.${sha256(content).slice(0, 12)}${ext}`;
   if (source === 'style.css') stylesheet = filename;
+  if (source === 'contact.js') contactScript = filename;
   const reference = `${attribute}="${source}"`;
   if (!html.includes(reference)) throw new Error(`Missing release asset reference: ${source}`);
   html = html.replace(reference, `${attribute}="${filename}"`);
@@ -28,7 +29,7 @@ for (const [source, attribute] of [['style.css', 'href'], ['script.js', 'src']])
 }
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.copyFileSync(path.join(root, 'favicon.svg'), path.join(out, 'favicon.svg'));
-writeSearchPages(out, stylesheet);
+writeSearchPages(out, stylesheet, contactScript);
 const samples = require('../src/features/worksheets/catalog.cjs').publicSamples();
 for (const match of html.matchAll(/href="(samples\/[^"]+)"/g)) {
   if (!samples.includes(match[1])) throw new Error(`Unlisted homepage sample: ${match[1]}`);

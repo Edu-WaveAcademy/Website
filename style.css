@@ -5228,14 +5228,10 @@ h4,
 }
 
 .practice-brand-mark {
-  display: grid;
+  display: block;
+  flex: none;
   width: 2.65rem;
   height: 2.65rem;
-  place-items: center;
-  color: var(--white);
-  background: var(--coral);
-  border-radius: 50%;
-  font: 800 1.5rem/1 var(--font-heading);
 }
 
 .practice-brand strong,
@@ -5719,7 +5715,33 @@ h4,
 }
 
 .practice-footer p { margin: 0; color: var(--ink-muted); font-size: 0.85rem; }
+.practice-footer-links { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; }
 .practice-footer > a:last-child { color: var(--forest-dark); }
+
+.academy-contact-dialog {
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.academy-contact-dialog h2 {
+  margin: 0 0 1rem;
+  font-size: 1.45rem;
+}
+
+.academy-contact-dialog h3 { margin: 1.1rem 0 0.25rem; }
+.academy-contact-dialog ul { margin: 0 0 1rem; padding-inline-start: 1.15rem; }
+.academy-contact-dialog li { margin-block: 0.45rem; }
+.academy-contact-dialog a { display: inline-block; padding-block: 0.3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .academy-contact-dialog[open] { animation: none; }
+}
 
 @media (max-width: 980px) {
   .practice-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.8fr); gap: 1.5rem; }

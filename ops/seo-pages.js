@@ -54,7 +54,7 @@ function homepageClassLinks() {
             </ul>`;
 }
 
-function renderPage({ title, description, route, crumbs, content, stylesheet }) {
+function renderPage({ title, description, route, crumbs, content, stylesheet, contactScript }) {
   const canonical = origin + route;
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -85,13 +85,14 @@ function renderPage({ title, description, route, crumbs, content, stylesheet }) 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="/${stylesheet}">
+    <script src="/${contactScript}" defer></script>
     <script type="application/ld+json">${JSON.stringify(breadcrumb).replaceAll('<', '\\u003c')}</script>
   </head>
   <body class="practice-site">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="practice-header" id="top">
       <a class="practice-brand" href="/" aria-label="Eduwave Academy home">
-        <span class="practice-brand-mark" aria-hidden="true">e</span>
+        <img class="practice-brand-mark" src="/favicon.svg" alt="" width="42" height="42">
         <span><strong>eduwave</strong><small>academy</small></span>
       </a>
       <nav class="practice-nav" aria-label="Main navigation">
@@ -111,7 +112,10 @@ function renderPage({ title, description, route, crumbs, content, stylesheet }) 
       ${content}
     </main>
     <footer class="practice-footer">
-      <p><a href="mailto:studywitheduwaveacademy@gmail.com">Contact the academy</a></p>
+      <p class="practice-footer-links">
+        <a href="mailto:studywitheduwaveacademy@gmail.com" data-contact-academy>Contact the academy</a>
+        <a href="https://www.instagram.com/eduwave_academy/">@eduwave_academy on Instagram</a>
+      </p>
       <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </footer>
   </body>
@@ -119,14 +123,14 @@ function renderPage({ title, description, route, crumbs, content, stylesheet }) 
 `;
 }
 
-function writeSearchPages(out, stylesheet) {
+function writeSearchPages(out, stylesheet, contactScript) {
   const subjects = publicSubjects();
   const routes = ['/'];
   const homeCrumb = ['Home', '/'];
   function writePage(page) {
     const folder = path.join(out, page.route.slice(1));
     fs.mkdirSync(folder, { recursive: true });
-    fs.writeFileSync(path.join(folder, 'index.html'), renderPage({ ...page, stylesheet }));
+    fs.writeFileSync(path.join(folder, 'index.html'), renderPage({ ...page, stylesheet, contactScript }));
     routes.push(page.route);
   }
 

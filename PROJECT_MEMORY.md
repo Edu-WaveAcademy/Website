@@ -186,3 +186,23 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 
 - D:\AI\Eduwave Website | codex/unified-portal-revamp | starting and live revision 18b6981e29ccc4f944637fdc7796159f3205c295. User authorized committing, pushing and deploying the browser-tab logo fix only.
 - Stage the isolated candidate that passed all 30 npm subtests, release smoke and the Edge favicon fetch check. Exclude unrelated homepage, enquiry and backend drafts. Publish through Pages, match the public revision and observe the live favicon in an Edge tab.
+
+### 2026-12-31 - EDU-UI-2026-13 - Instagram link and visible logo request
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | starting and live revision 7e2285498e31ebbe309a02f329bd0d929bd70174. User approved @eduwave_academy next to Contact the academy in public footers and asked to replace the orange e shown beside the Eduwave wordmark. Commit, push and publish both requested updates only.
+- Reuse the existing book-and-pencil SVG in the public brand lockup. Use a plain Instagram link and responsive footer spacing. Test an isolated package, check it at desktop and mobile widths, publish the exact commit and follow the public link. Preserve unrelated homepage and enquiry drafts.
+
+### 2026-12-31 - EDU-UI-2026-13 - contact choices added to release scope
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 7e2285498e31ebbe309a02f329bd0d929bd70174. User asked for a Contact the academy popup that offers email and phone and explicitly directed reuse of the older site's details.
+- Git history 3e4de9f and db5b7da independently list the same academy Gmail and three public call numbers. Preserve those names and numbers. Add mailto and tel links, keep the current direct email link as a fallback, and verify the popup, destinations and keyboard dismissal on home and sample-paper pages. No test email or call is required.
+
+### 2026-12-31 - EDU-UI-2026-13 - worksheet heading added to release scope
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start 7e2285498e31ebbe309a02f329bd0d929bd70174. User asked to replace the public Two extra papers heading with Want more sample papers? and explicitly publish it with this release. Change the heading only and verify it in the published Gmail unlock card.
+
+### 2026-12-31 - EDU-UI-2026-13 - scoped package verified
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | base 7e2285498e31ebbe309a02f329bd0d929bd70174. Packaged only the Instagram footer link, shared visible logo, contact popup, worksheet heading and directly related checks.
+- Isolated npm test passed 30 subtests and release smoke. Packaged SEO audit passed for 12 pages and 18 PDF links. Edge confirmed the final unlock heading in the local preview, the logo and footer links on home and Science, exact mailto and three tel destinations, and dialog dismissal and focus restoration at desktop and 320 px.
+- Next: dispatch Pages for the scoped commit, repeat the checks on the live site and follow the public Instagram link.

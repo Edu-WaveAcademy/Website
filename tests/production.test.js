@@ -110,8 +110,15 @@ const { check } = require("../ops/smoke");
   const { publicSubjects } = require("../src/features/worksheets/catalog.cjs");
   const packagedHome = fs.readFileSync("dist/index.html", "utf8");
   assert.ok(manifest.files["favicon.svg"]);
+  const contactScript = Object.keys(manifest.files).find((file) => /^contact\.[a-f0-9]{12}\.js$/.test(file));
+  assert.ok(contactScript);
   for (const file of Object.keys(manifest.files).filter((file) => file.endsWith(".html"))) {
-    assert.match(fs.readFileSync(`dist/${file}`, "utf8"), /rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/, file);
+    const page = fs.readFileSync(`dist/${file}`, "utf8");
+    assert.match(page, /rel="icon" href="\/favicon\.svg" type="image\/svg\+xml"/, file);
+    assert.match(page, /<img class="practice-brand-mark" src="\/favicon\.svg"/, file);
+    assert.ok(page.includes(`src="${file === 'index.html' ? '' : '/'}${contactScript}" defer`), file);
+    assert.match(page, /href="mailto:studywitheduwaveacademy@gmail\.com" data-contact-academy/, file);
+    assert.match(page, /Contact the academy<\/a>\s*<a href="https:\/\/www\.instagram\.com\/eduwave_academy\/"/, file);
   }
   for (const { grade, key, papers } of publicSubjects()) {
     const gradeRoute = `sample-papers/class-${grade}/`;
