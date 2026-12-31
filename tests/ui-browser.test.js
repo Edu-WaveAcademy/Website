@@ -149,6 +149,7 @@ const { chromium } = require("playwright");
       fullPage: true,
     });
 
+    await page.addInitScript(() => sessionStorage.setItem('eduwave-welcome-source-shown', '1'));
     await page.goto(base);
     assert.match(await page.title(), /Eduwave Academy/);
     assert.match(await page.title(), /Sample Papers and Maths Practice/);

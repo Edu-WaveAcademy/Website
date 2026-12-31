@@ -16,7 +16,9 @@ if (!html.includes(classLinksMarker)) throw new Error('Missing class paper links
 html = html.replace(classLinksMarker, homepageClassLinks());
 let stylesheet, contactScript;
 // A new page must load its matching assets even in a browser with the old site cached.
-for (const [source, attribute] of [['style.css', 'href'], ['script.js', 'src'], ['contact.js', 'src']]) {
+for (const [source, attribute] of [
+  ['style.css', 'href'], ['script.js', 'src'], ['contact.js', 'src'], ['welcome.js', 'src'],
+]) {
   const content = fs.readFileSync(path.join(root, source));
   const { name, ext } = path.parse(source);
   const filename = `${name}.${sha256(content).slice(0, 12)}${ext}`;

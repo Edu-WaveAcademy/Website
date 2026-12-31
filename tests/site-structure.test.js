@@ -20,7 +20,8 @@ assert.match(html, /data-launch-activity="abacus-represent"/, 'library must laun
 assert.match(html, /data-launch-activity="number-flash"/, 'library must launch number flash');
 assert.match(html, /soroban-legend/, 'Soroban worksheet must explain engaged and resting beads');
 assert.match(html, /Open practice is temporary/, 'public practice privacy must be clear');
-assert.doesNotMatch(html, /parent portal|academy login|admin-app|parent-app|trial class/i, 'public shell must not expose parent/admin portal or legacy tuition flows');
+assert.doesNotMatch(html, /parent portal|academy login|admin-app|parent-app/i, 'public shell must not expose parent/admin portal');
+assert.doesNotMatch(html.replace('Ask about trial classes', ''), /trial class/i, 'only the welcome link should mention trial classes');
 assert.match(script, /createLearningSite/, 'published frontend must use the standalone student application entry');
 assert.match(script, /generateSorobanChallenge/, 'published frontend must include the deterministic Soroban generator');
 assert.match(script, /finishGap/, 'published frontend must include the prompt drill state machine');

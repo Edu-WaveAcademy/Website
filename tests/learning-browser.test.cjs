@@ -20,6 +20,7 @@ const { chromium } = require('playwright');
     await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
     await page.route('https://fonts.gstatic.com/**', (route) => route.abort());
     await page.addInitScript(() => {
+      sessionStorage.setItem('eduwave-welcome-source-shown', '1');
       window.__learningStorageWrites = [];
       const original = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {

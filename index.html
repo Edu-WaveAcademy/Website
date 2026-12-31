@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
     <script src="contact.js" defer></script>
+    <script src="welcome.js" defer></script>
   </head>
   <body class="practice-site">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -289,5 +290,28 @@
       </p>
       <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </footer>
+    <dialog id="welcome-source" class="academy-contact-dialog welcome-source-dialog"
+      data-endpoint="https://script.google.com/macros/s/AKfycbx8nLjHr30CybU5FnNbhobSOBAZyp_JxZVwePBAFccF51WppzPy8-qbWMJxv5lQt1pJ/exec" aria-labelledby="welcome-source-title">
+      <button type="button" class="welcome-source-close" data-welcome-skip aria-label="Close welcome popup">×</button>
+      <h2 id="welcome-source-title" tabindex="-1" autofocus>How did you hear about us?</h2>
+      <p>Optional. We tally your answer without collecting contact details.</p>
+      <form>
+        <fieldset aria-label="How did you hear about us?">
+          <label><input type="radio" name="source" value="Instagram"><span>Instagram</span></label>
+          <label><input type="radio" name="source" value="Google"><span>Google</span></label>
+          <label><input type="radio" name="source" value="Friend or family"><span>Friend or family</span></label>
+          <label><input type="radio" name="source" value="Other"><span>Other</span></label>
+        </fieldset>
+        <div class="welcome-source-actions">
+          <button class="practice-button practice-button-lime" type="submit" disabled>Save and browse</button>
+          <button class="welcome-source-skip" type="button" data-welcome-skip>Skip and browse</button>
+        </div>
+        <p role="status"></p>
+      </form>
+      <div class="welcome-source-actions welcome-source-contact">
+        <a data-welcome-trial href="mailto:studywitheduwaveacademy@gmail.com?subject=Trial%20class%20enquiry">Ask about trial classes</a>
+        <a data-welcome-contact href="mailto:studywitheduwaveacademy@gmail.com">Contact us</a>
+      </div>
+    </dialog>
   </body>
 </html>

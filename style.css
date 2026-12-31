@@ -5739,6 +5739,46 @@ h4,
 .academy-contact-dialog li { margin-block: 0.45rem; }
 .academy-contact-dialog a { display: inline-block; padding-block: 0.3rem; }
 
+.welcome-source-dialog { width: min(28rem, calc(100% - 2rem)); }
+.welcome-source-dialog h2 { margin: 0 2rem 0.5rem 0; text-wrap: balance; }
+.welcome-source-dialog p { margin: 0; color: var(--ink-muted); font-size: 0.94rem; }
+.welcome-source-dialog fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+}
+.welcome-source-dialog label { position: relative; cursor: pointer; }
+.welcome-source-dialog input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.welcome-source-dialog label span {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+.welcome-source-dialog input:checked + span { color: var(--white); background: var(--forest); }
+.welcome-source-dialog input:focus-visible + span { outline: 3px solid var(--coral-dark); outline-offset: 2px; }
+.welcome-source-actions { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; align-items: center; }
+.welcome-source-actions button:disabled { opacity: 0.54; cursor: default; }
+.welcome-source-skip, .welcome-source-close {
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.welcome-source-skip { font-weight: 700; text-decoration: underline; }
+.welcome-source-close { position: absolute; top: 0.35rem; right: 0.35rem; width: 44px; font-size: 1.45rem; }
+.welcome-source-contact { margin-top: 0.5rem; border-top: 1px solid var(--line); }
+.welcome-source-contact a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+.welcome-source-dialog [role="status"]:not(:empty) { margin-top: 0.5rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .academy-contact-dialog[open] { animation: none; }
 }
