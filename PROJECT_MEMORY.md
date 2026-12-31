@@ -206,3 +206,9 @@ Product architecture and deployment: `README.md`, `plan.md`, `SETUP_STEPS.md`, `
 - D:\AI\Eduwave Website | codex/unified-portal-revamp | base 7e2285498e31ebbe309a02f329bd0d929bd70174. Packaged only the Instagram footer link, shared visible logo, contact popup, worksheet heading and directly related checks.
 - Isolated npm test passed 30 subtests and release smoke. Packaged SEO audit passed for 12 pages and 18 PDF links. Edge confirmed the final unlock heading in the local preview, the logo and footer links on home and Science, exact mailto and three tel destinations, and dialog dismissal and focus restoration at desktop and 320 px.
 - Next: dispatch Pages for the scoped commit, repeat the checks on the live site and follow the public Instagram link.
+
+### 2026-12-31 - EDU-LEAD-2026-03 - public trial link release candidate
+
+- D:\AI\Eduwave Website | codex/unified-portal-revamp | start d5627c3de59c2313884dc0b1eb183e49fed0385a. User authorized the public trial link only; staff access and the worksheet gate stay unchanged. The approved account and denial checks passed in staging, as did saving an enquiry with an optional coaching note and updating its follow-up.
+- Added Request a trial to the worksheet panel, with class/subject context and the last clicked free paper for that subject. No private staff or Sheet link is included. The concurrent homepage survey, legacy Apps Script and redesign are excluded.
+- Isolated npm test passed 30 subtests and release smoke, seven focused enquiry tests passed, and source and packaged Edge browser regressions passed. Tested download attribution and resetting the paper when the subject changes. SEO audit passed for 12 pages and 18 PDF links. Next: verify the live site and one synthetic submission after Pages publishes.

@@ -19,6 +19,8 @@ module.exports = function startWorksheetLibrary(document) {
   const subjectFilter = document.querySelector('#worksheet-subject');
   const selection = document.querySelector('#worksheet-selection');
   const results = document.querySelector('#worksheet-results');
+  const trial = document.querySelector('#worksheet-trial');
+  const trialUrl = trial && new URL(trial.href);
   const more = document.querySelector('#worksheet-more');
   const form = document.querySelector('#worksheet-access');
   const unlock = document.querySelector('#worksheet-unlock');
@@ -118,11 +120,23 @@ module.exports = function startWorksheetLibrary(document) {
     const group = groups.find(([grade, key]) => grade === classFilter.value && key === subjectFilter.value);
     if (!group) return;
     const [grade, key, name, second] = group;
+    if (trialUrl) {
+      const subject = grade + ':' + key;
+      if (trialUrl.searchParams.get('subject') !== subject) {
+        trialUrl.searchParams.set('subject', subject);
+        trialUrl.searchParams.delete('paper');
+      }
+      trial.href = trialUrl.href;
+    }
     const links = [1, second].map(number => {
       const link = document.createElement('a');
       link.href = samplePath(grade, key, number);
       link.download = '';
       link.textContent = `Download Paper ${number} (PDF)`;
+      if (trialUrl) link.addEventListener('click', () => {
+        trialUrl.searchParams.set('paper', String(number));
+        trial.href = trialUrl.href;
+      });
       return link;
     });
     selection.textContent = name;
